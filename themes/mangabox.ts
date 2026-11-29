@@ -3,7 +3,7 @@
 // Not here: the "merge split images" setting, the per-image CDN fallback interceptor and the
 // "Force Modern Layout" setting (`legacy` is per source instead of per mirror).
 
-import { fetchHTML, parseDate, queryString, relativeUrl, type Chapter, type Filter, type Manga, type MangasPage, type MangaStatus, type Source, type SourceInfo } from "../sdk"
+import { fetchHTML, fetchJSON, parseDate, queryString, relativeUrl, type Chapter, type Filter, type Manga, type MangasPage, type MangaStatus, type Source, type SourceInfo } from "../sdk"
 
 interface ApiChapter { chapter_name?: string | null; chapter_slug?: string | null; chapter_num?: number | null; updated_at?: string | null }
 
@@ -52,7 +52,7 @@ export function mangabox(info: SourceInfo, options: { mangaSlug?: (manga: Manga)
   const listSelector = legacy ? "div.truyen-list > div.list-truyen-item-wrap:has(a[data-id]), div.comic-list > .list-comic-item-wrap:has(a[data-id])" : "div.grid > div.group"
   const listNext = legacy ? "div.group_page, div.group-page a:not([href]) + a:not(:contains(Last))" : "nav[aria-label=Pagination] a[aria-label*=Next], nav[aria-label=Pagination] a:contains(Next)"
   const searchSelector = legacy ? ".panel_story_list .story_item, div.list-truyen-item-wrap, div.list-comic-item-wrap" : listSelector
-  const searchNext = legacy ? "a.page_select + a:not(.page_last), a.page-select + a:not(.page-last)" : listNext
+  const searchNext = legacy ? ".page_select + a[href]:not(.page_last), a.page-select + a:not(.page-last)" : listNext
   const latest = (page: number) => list(`${baseUrl}/manga-list/latest-manga?page=${page}`, listSelector, listNext)
 
   return {
@@ -95,14 +95,16 @@ export function mangabox(info: SourceInfo, options: { mangaSlug?: (manga: Manga)
       // shortcut: text() runs the new layout's paragraphs together (Kotlin's wholeText keeps the blank line); HTMLNode has no wholeText.
       const text = legacy ? summary?.ownText() : summary?.text()
       let description = (text ?? "").replace(new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} summary:\\s`), "")
-      const altName = document.selectFirst(legacy ? ".story-alternative, tr:has(.info-alternative) h2" : `${main} h1 + p`)?.ownText()
-      if (altName) description = description ? `${description}\n\nAlternative Name: ${altName}` : `Alternative Name: ${altName}`
+      const altName = document.selectFirst(legacy ? ".story-alternative, tr:has(.info-alternative) h2" : `${main} h1 + p`)?.ownText().replace(/^Alternative\s*:\s*/, "")
+      if (altName) description = [description, `**Alternative Names:**\n- ${altName}`].filter(Boolean).join("\n\n")
       const genreLinks = !legacy ? infoElement?.select("a[href^=/genre/]") ?? []
         : infoElement?.selectFirst("div.manga-info-top li:contains(genres)")?.select("a") ?? infoElement?.select("td:containsOwn(genres) + td a") ?? []
       return {
         url: `/manga/${slug}`,
         title,
-        author: infoElement?.select(legacy ? "li:contains(author) a, td:containsOwn(author) + td a" : "aside span:containsOwn(Author) + span").map((a) => a.text()).join(", ") || undefined,
+        // The old layout's author is plain text after "Author(s) :".
+        author: (legacy ? infoElement?.selectFirst("li:contains(author), td:containsOwn(author) + td")?.text().replace(/^[^:]*:/, "").trim()
+          : infoElement?.select("aside span:containsOwn(Author) + span").map((a) => a.text()).join(", ")) || undefined,
         status: parseStatus(infoElement?.select(legacy ? "li:contains(status), td:containsOwn(status) + td" : "aside span:containsOwn(Status) + span").map((e) => e.text()).join(" ") ?? ""),
         genres: genreLinks.map((a) => a.text()),
         description: description || undefined,
@@ -113,15 +115,13 @@ export function mangabox(info: SourceInfo, options: { mangaSlug?: (manga: Manga)
 
     async getChapterList(manga): Promise<Chapter[]> {
       const slug = slugOf(manga)
-      const response = await Honya.request(`${baseUrl}/api/manga/${slug}/chapters?limit=-1`)
-      let result: { success?: boolean; data?: { chapters?: ApiChapter[] } }
-      try { result = JSON.parse(response.body) } catch { return [] }
+      const result = await fetchJSON<{ success?: boolean; data?: { chapters?: ApiChapter[] } }>(`${baseUrl}/api/manga/${slug}/chapters?limit=-1`)
       if (!result.success) return []
-      return (result.data?.chapters ?? []).flatMap((c) => c.chapter_slug ? [{
+      return (result.data?.chapters ?? []).flatMap((c) => c.chapter_slug && c.chapter_name ? [{
         // Absolute, as Mihon stores it.
         url: `${baseUrl}/manga/${slug}/${c.chapter_slug}`,
-        name: c.chapter_name || "Chapter",
-        chapterNumber: c.chapter_num ?? 0,
+        name: c.chapter_name,
+        chapterNumber: c.chapter_num ?? undefined,
         scanlator: baseUrl.replace("https://", ""),
         // "2025-12-22 19:57:22" is UTC; Date.parse wants it as ISO 8601.
         dateUpload: parseDate(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(c.updated_at ?? "") ? `${c.updated_at!.replace(" ", "T")}Z` : c.updated_at),
@@ -132,7 +132,8 @@ export function mangabox(info: SourceInfo, options: { mangaSlug?: (manga: Manga)
       // Chapters keep the domain they were listed on; read them from the current one.
       const path = relativeUrl(chapter.url)
       const document = await fetchHTML(path.startsWith("/manga/") || !chapter.url.startsWith("http") ? baseUrl + path : chapter.url)
-      if (!legacy) return document.select("div[data-page] > img").map((img) => ({ url: img.absUrl("src") }))
+      // By the page, not the source's layout: a chapter can open on a mirror with the other one.
+      if (document.selectFirst("div[data-page]")) return document.select("div[data-page] > img").map((img) => ({ url: img.absUrl("src") }))
       const script = document.select("script").map((s) => s.data()).filter((d) => d.includes("cdns =")).join("\n")
       const array = (name: string) => {
         const match = new RegExp(`${name}\\s*=\\s*\\[([^\\]]+)]`).exec(script)

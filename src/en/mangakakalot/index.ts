@@ -8,7 +8,7 @@ const titleToSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9\s-]
 
 export default mangabox({
   // Upstream's katamanga.com redirects here, and Cloudflare can't be cleared through the redirect.
-  id: "2528986671771677900", name: "Mangakakalot", lang: "en", version: "1.0.2", baseUrl: "https://www.mangagoku.com",
+  id: "2528986671771677900", name: "Mangakakalot", lang: "en", version: "1.0.3", baseUrl: "https://www.mangagoku.com",
   rateLimits: [{ host: "www.mangagoku.com", permits: 2, periodMs: 1000 }],
   icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangakakalot/res/mipmap-xhdpi/ic_launcher.png",
 }, {

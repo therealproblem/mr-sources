@@ -2,8 +2,9 @@
 // https://github.com/keiyoushi/extensions-source/tree/main/lib-multisrc/madara
 // Both of its kinds: Madara, which lists through admin-ajax.php's madara_load_more, and
 // MadaraNoAjax (`ajax: false`), which reads the archive pages. Options are named after the
-// Kotlin members a site overrides. Not here: related manga and the view counts sent back to
-// the site.
+// Kotlin members a site overrides. Not here: related manga, the view counts sent back to the
+// site, and the answer to Imunify360's WebShield bot check (`answerWebShield`), which no site
+// showed in testing.
 
 import { aesCbcDecrypt, base64Decode, evpBytesToKey, formBody, hexDecode, javaDateParser, parseRelativeOrAbsolute, queryString, relativeUrl, send, utf8Decode, utf8Encode, type Chapter, type Filter, type HTMLNode, type HTTPRequest, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
 
@@ -118,7 +119,7 @@ export function parseEnglishDate(text: string): number | undefined {
 }
 
 const orderOptions: [string, string][] = [["Relevance", ""], ["Latest", "latest"], ["A-Z", "alphabet"], ["Rating", "rating"], ["Trending", "trending"], ["Views", "views"], ["New", "new-manga"]]
-const statusOptions: [string, string][] = [["Completed", "end"], ["Ongoing", "on-going"], ["Canceled", "canceled"], ["On Hold", "on-hold"]]
+const statusOptions: [string, string][] = [["Completed", "end"], ["Ongoing", "on-going"], ["Canceled", "canceled"], ["On Hold", "on-hold"], ["Upcoming", "upcoming"]]
 const adultOptions: [string, string][] = [["All", ""], ["None", "0"], ["Only", "1"]]
 const genreConditionOptions: [string, string][] = [["OR", ""], ["AND", "1"]]
 const options = (list: [string, string][]) => list.map(([label, value]) => ({ label, value }))
@@ -177,7 +178,10 @@ export function madara(options_: MadaraOptions): Source {
   }
   const isPostId = (url: string) => /^\d+$/.test(url)
   const mangaId = (manga: Manga) => isPostId(manga.url) ? manga.url : memoOf(manga).id
-  const memoPath = (manga: Manga) => memoOf(manga).path
+  // Entries refreshed while ?p= led to the home page kept "/" as their path.
+  const memoPath = (manga: Manga) => { const path = memoOf(manga).path; return path === "/" ? undefined : path }
+  // Some sites send a bare ?p= to the home page.
+  const postUrl = (id: string) => `${baseUrl}/?post_type=wp-manga&p=${id}`
 
   function documentMangaId(document: HTMLNode): string | undefined {
     if (o.mangaId) return o.mangaId(document)
@@ -190,7 +194,7 @@ export function madara(options_: MadaraOptions): Source {
 
   function mangaUrl(manga: Manga): string {
     const path = memoPath(manga) ?? (isPostId(manga.url) ? undefined : manga.url)
-    return path ? absolute(path) : `${baseUrl}/?p=${mangaId(manga) ?? manga.url}`
+    return path ? absolute(path) : postUrl(mangaId(manga) ?? manga.url)
   }
 
   /** The manga's page, by its path while that still leads there, else by its post ID. */
@@ -207,7 +211,7 @@ export function madara(options_: MadaraOptions): Source {
       id ??= documentMangaId(Honya.parseHTML(response.body, response.url))
     }
     if (!id) throw new Error("This manga has no Madara post ID; refresh it from the source.")
-    return get(`${baseUrl}/?p=${id}`)
+    return get(postUrl(id))
   }
 
   // MARK: Listings
@@ -580,11 +584,14 @@ export function madara(options_: MadaraOptions): Source {
       }
       const protector = document.selectFirst("#chapter-protector-data")
       if (protector) return protectedPages(protector).map((image) => ({ url: image }))
-      return document.select(o.pageListParseSelector ?? "div.page-break, li.blocks-gallery-item, .reading-content .text-left:not(:has(.blocks-gallery-item))").flatMap((element) => {
+      const pages = document.select(o.pageListParseSelector ?? "div.page-break, li.blocks-gallery-item, .reading-content .text-left:not(:has(.blocks-gallery-item))").flatMap((element) => {
         const img = element.selectFirst("img")
         const src = img ? imageFromElement(img) : undefined
         return src ? [{ url: src }] : []
       })
+      // The notice WP Manga shows guests on chapters set to need an account.
+      if (pages.length === 0 && document.selectFirst(".content-blocked.login-required") != null) throw new Error("Log in to the site in the web view to read this chapter.")
+      return pages
     },
 
     getFilterList(data) {

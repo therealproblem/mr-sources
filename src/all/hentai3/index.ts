@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "3Hentai" extension (v1.6.6):
+// Ported from the Keiyoushi "3Hentai" extension (v1.6.8):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/all/hentai3
 // Licensed under the Apache License, Version 2.0.
 
@@ -20,7 +20,8 @@ const languages: [string, string, string][] = [
   ["5003216810967182175", "la", "latin"], ["1533969146563051444", "ar", "arabic"],
 ]
 
-const shortTitle = (title: string) => (Honya.prefs.get("full_title") === true ? title : title.replace(/(\[[^\]]*]|[({][^)}]*[)}])/g, "").trim())
+// Brackets may nest one level ("[Circle [Artist]]"); a title that is only tags stays whole.
+const shortTitle = (title: string) => (Honya.prefs.get("full_title") === true ? title : title.replace(/(\[(?:[^[\]]|\[[^[\]]*])*]|[({][^)}]*[)}])/g, "").trim() || title)
 const capitalizeEach = (text: string) => text.split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
 const imageOf = (img: HTMLNode) => img.attr("data-src") || img.absUrl("src")
 
@@ -43,7 +44,7 @@ const textFilters: [string, string, string, string][] = [
 function makeSource([id, lang, searchLang]: [string, string, string]): Source {
   return {
     info: {
-      id, name: "3Hentai", lang, version: "1.0.3", baseUrl, supportsLatest: true, nsfw: true,
+      id, name: "3Hentai", lang, version: "1.0.4", baseUrl, supportsLatest: true, nsfw: true,
       icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/hentai3/res/mipmap-xhdpi/ic_launcher.png",
     },
 

@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "MangaFire" extension (v1.6.40):
+// Ported from the Keiyoushi "MangaFire" extension (v1.6.41):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/all/mangafire
 // Licensed under the Apache License, Version 2.0.
 // Not here: the web view captcha solver and its client hints, which the app's web view can't run.
@@ -36,7 +36,8 @@ interface MangaDetailsDto extends MangaDto {
   rating?: number
   ratingCount?: number
   altTitles?: string[]
-  links?: Record<string, string>
+  // An empty array when the title has none; Object.entries reads both.
+  links?: Record<string, string> | []
 }
 interface ChapterDto { id: number; number: number; name?: string; createdAt?: number; type?: string }
 interface VolumeDto { id: number; number: number; name?: string; language: string }

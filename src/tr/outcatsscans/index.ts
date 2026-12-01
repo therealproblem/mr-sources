@@ -11,7 +11,7 @@ export default madara({
     id: "697971114327882226",
     name: "Outcats Scans",
     lang: "tr",
-    version: "1.3.1",
+    version: "1.4.1",
     baseUrl: "https://outcatscans.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/outcatsscans/res/mipmap-xhdpi/ic_launcher.png",

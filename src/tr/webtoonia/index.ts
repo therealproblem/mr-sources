@@ -11,7 +11,7 @@ export default madara({
     id: "2519173041052749659",
     name: "Webtoonia",
     lang: "tr",
-    version: "1.3.0",
+    version: "1.4.0",
     baseUrl: "https://webtoonia.fun",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/webtoonia/res/mipmap-xhdpi/ic_launcher.png",

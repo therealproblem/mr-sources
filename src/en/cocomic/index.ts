@@ -14,7 +14,7 @@ const source = madara({
     id: "3544369893051520689",
     name: "Cocomic",
     lang: "en",
-    version: "1.3.3",
+    version: "1.4.3",
     baseUrl,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/cocomic/res/mipmap-xhdpi/ic_launcher.png",

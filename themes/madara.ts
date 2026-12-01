@@ -414,6 +414,8 @@ export function madara(options_: MadaraOptions): Source {
   function parseChapterList(document: HTMLNode, mangaPath: string): Chapter[] {
     return document.select(o.chapterListSelector ?? "li.wp-manga-chapter").flatMap((element): Chapter[] => {
       const link = element.selectFirst(o.chapterUrlSelector ?? "a")
+      // Locked premium chapters link to "#" until bought, which would resolve to the manga page.
+      if (/^\s*(?:#|javascript:)/.test(link?.attr("href") ?? "")) return []
       const href = link?.absUrl("href")
       const slug = href ? pathOf(href).replace(/\/$/, "").split("/").pop() : undefined
       if (!link || !slug) return []

@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "Shenshi Huisuo" (绅士会所) extension:
+// Ported from the Keiyoushi "Shenshi Huisuo" (绅士会所) extension (v1.6.2):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/zh/hentaiclub
 // Licensed under the Apache License, Version 2.0.
 
@@ -11,7 +11,7 @@ async function parseList(url: string): Promise<MangasPage> {
   const mangas = document.select("div.item").map((e) => {
     const img = e.selectFirst("img.item-img")
     return {
-      url: relativeUrl(e.selectFirst("a.item-link")!.absUrl("href")),
+      url: relativeUrl(e.selectFirst("a.tile[href]")!.absUrl("href")),
       title: e.selectFirst(".item-link-text")!.text(),
       thumbnailUrl: img ? img.absUrl("data-original") || img.absUrl("src") : undefined,
     }
@@ -21,7 +21,7 @@ async function parseList(url: string): Promise<MangasPage> {
 
 const source: Source = {
   info: {
-    id: "8618065660246087865", name: "绅士会所", lang: "zh", version: "1.0.1", baseUrl, supportsLatest: false, nsfw: true,
+    id: "8618065660246087865", name: "绅士会所", lang: "zh", version: "1.0.2", baseUrl, supportsLatest: false, nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/hentaiclub/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "www.hentaiclub.net", permits: 2, periodMs: 1000 }],
   },
@@ -52,7 +52,7 @@ const source: Source = {
     const views = /浏览[：:]\s*(\d+)次/.exec(content?.text() ?? "")?.[1]
     return {
       title: (document.selectFirst("title")?.text() ?? "").split(" - 绅士会所")[0],
-      thumbnailUrl: content?.selectFirst("div.post-item[data-src]")?.absUrl("data-src") || undefined,
+      thumbnailUrl: content?.selectFirst("img.post-item-img[data-original]")?.absUrl("data-original") || undefined,
       author: tags[0]?.text(),
       genres: tags.map((a) => a.text()),
       description: views ? `浏览量：${views}次` : undefined,
@@ -65,7 +65,7 @@ const source: Source = {
   },
 
   async getPageList(chapter) {
-    return (await fetchHTML(baseUrl + chapter.url)).select("div.post-item[data-src]").map((e) => ({ url: e.absUrl("data-src") }))
+    return (await fetchHTML(baseUrl + chapter.url)).select(".content a.gallery-item[href]").map((e) => ({ url: e.absUrl("href") }))
   },
 
   getFilterList() {

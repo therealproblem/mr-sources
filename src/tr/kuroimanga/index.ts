@@ -11,7 +11,7 @@ export default madara({
     id: "8755089223917220341",
     name: "Kuroi Manga",
     lang: "tr",
-    version: "1.3.7",
+    version: "1.4.7",
     baseUrl: "https://www.kuroimanga.site",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/kuroimanga/res/mipmap-xhdpi/ic_launcher.png",

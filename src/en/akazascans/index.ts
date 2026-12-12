@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8513894820944573933",
     name: "Akaza Scans",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://akazascans.org",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/akazascans/res/mipmap-xhdpi/ic_launcher.png",
   },

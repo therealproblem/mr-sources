@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "263040414613624318",
     name: "Rackus",
     lang: "en",
-    version: "1.0.7",
+    version: "1.1.7",
     baseUrl: "https://rackusreads.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/rackus/res/mipmap-xhdpi/ic_launcher.png",
   },

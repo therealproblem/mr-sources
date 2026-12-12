@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "2091088265283814173",
     name: "Tsundoku Traduções",
     lang: "pt-BR",
-    version: "1.0.11",
+    version: "1.1.11",
     baseUrl: "https://tsundoku.com.br",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/tsundokutraducoes/res/mipmap-xhdpi/ic_launcher.png",

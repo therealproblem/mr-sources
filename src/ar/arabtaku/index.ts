@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9180348693074415031",
     name: "Arabtaku",
     lang: "ar",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://arabtaku.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/arabtaku/res/mipmap-xhdpi/ic_launcher.png",

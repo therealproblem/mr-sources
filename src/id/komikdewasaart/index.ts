@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "6053881646324024096",
     name: "Komik Dewasa Art",
     lang: "id",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://komikdewasa.art",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/komikdewasaart/res/mipmap-xhdpi/ic_launcher.png",

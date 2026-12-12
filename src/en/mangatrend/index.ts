@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1983630122600815139",
     name: "Manga Trend",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://mangatrend.org",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangatrend/res/mipmap-xhdpi/ic_launcher.png",
   },

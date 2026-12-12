@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "422195356897516502",
     name: "Tanuki-Manga",
     lang: "th",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://www.tanuki-manga.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/tanukimanga/res/mipmap-xhdpi/ic_launcher.png",

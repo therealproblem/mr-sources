@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "2636071300407720294",
     name: "Noromax",
     lang: "id",
-    version: "1.0.5",
+    version: "1.1.5",
     baseUrl: "https://noromax02.my.id",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/noromax/res/mipmap-xhdpi/ic_launcher.png",
   },

@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "5075847076783200426",
     name: "KumaPoi",
     lang: "id",
-    version: "1.0.5",
+    version: "1.1.5",
     baseUrl: "https://kumapoi.info",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/kumapoi/res/mipmap-xhdpi/ic_launcher.png",

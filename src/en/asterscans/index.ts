@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1931493862544259486",
     name: "Aster Scans",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://asterscans.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asterscans/res/mipmap-xhdpi/ic_launcher.png",
   },

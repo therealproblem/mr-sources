@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3111049819536223391",
     name: "Manhwa List",
     lang: "id",
-    version: "1.0.8",
+    version: "1.1.8",
     baseUrl: "https://m1.manhwalist.my.id",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/manhwalistid/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "m1.manhwalist.my.id", permits: 3, periodMs: 1000 }],

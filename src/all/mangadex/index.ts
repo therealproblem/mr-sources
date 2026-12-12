@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "MangaDex" extension (v1.6.3):
+// Ported from the Keiyoushi "MangaDex" extension (v1.6.7):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/all/mangadex
 // Licensed under the Apache License, Version 2.0.
 //
@@ -9,12 +9,16 @@
 //
 // Settings restored from a Mihon backup apply, under the same keys: content rating (within
 // safe and suggestive), original languages, cover quality, first volume covers, data saver,
-// port 443, blocked groups and uploaders, and the title and description options.
+// port 443, blocked groups and uploaders, and the preferred title.
 //
 // What the app can't do yet: Mihon renews a chapter's MangaDex@Home address when it expires,
-// per image; here a chapter left open for over 15 minutes is reopened instead.
+// per image; here a chapter left open for over 15 minutes is reopened instead. Related titles
+// aren't shown either.
+//
+// API and image requests send a User-Agent of their own, as MangaDex challenges browsers' (Mihon sends
+// "Tachiyomi …"); apps before 2.3.8 replace it with WebKit's, so the source fails there.
 
-import { mapLimit, parseDate, queryString, unescapeEntities, type Chapter, type Manga, type MangaStatus, type MangasPage, type Source } from "../../../sdk"
+import { mapLimit, parseDate, queryString, unescapeEntities, type Chapter, type Filter, type Manga, type MangaStatus, type MangasPage, type Source } from "../../../sdk"
 import { apiDate, demographics, filterList, queryParams, safeRatings, tagGroups } from "./filters"
 
 const baseUrl = "https://mangadex.org"
@@ -39,6 +43,11 @@ const externalGroups = [
 const oneShotTag = "0234a31e-a729-4e28-9d6a-3f87c4966b9e"
 const anthologyTag = "51d83883-4103-437c-b4b1-731cb73d786c"
 const romanizedLanguages: Record<string, string> = { ja: "ja-ro", ko: "ko-ro", zh: "zh-ro", "zh-hk": "zh-ro" }
+const mangaDexLink = /^https?:\/\/(?:www\.mangadex\.org|mangadex\.org|canary\.mangadex\.dev)\/([^/?#]+)/i
+/** Upstream sends "Tachiyomi " + Android's agent; anything not claiming to be a browser passes. */
+const apiHeaders = { "User-Agent": "Honya" }
+/** Kept in an unavailable chapter's sourceData, so opening it fails without asking the API. */
+const unavailableMemo = JSON.stringify({ unavailable: true })
 /** A pasted MangaDex link's first path segment, and the search it stands for (Mihon's deep links). */
 const linkPrefixes: Record<string, string> = { manga: "id:", title: "id:", chapter: "ch:", group: "grp:", author: "author:", user: "usr:", list: "list:" }
 
@@ -150,7 +159,7 @@ const many = (name: string, values: string[]): [string, string][] => values.map(
 
 /** GETs an API path, throwing with MangaDex's explanation for an error status. */
 async function request(path: string, params: Params = []) {
-  const response = await Honya.request(apiUrl + path + (params.length > 0 ? `?${queryString(params)}` : ""))
+  const response = await Honya.request({ url: apiUrl + path + (params.length > 0 ? `?${queryString(params)}` : ""), headers: apiHeaders })
   if (response.status < 200 || response.status > 299) {
     let detail: string | undefined
     try { detail = JSON.parse(response.body).errors?.[0]?.detail } catch { /* not JSON */ }
@@ -178,7 +187,10 @@ function makeSource([id, lang]: [string, string]): Source {
   /** The parameter limiting results to this source's language; none for all languages. */
   const translated = (name: string): Params => (allLanguages ? [] : [[name, dexLang]])
   const pref =<T>(key: string, fallback: T): T => (Honya.prefs.get(`${key}_${dexLang}`) as T | null | undefined) ?? fallback
+  /** Upstream's "up to" level, or the older multi-select a backup may hold; never past suggestive. */
   const contentRating = () => {
+    const level = pref<string | null>("contentRatingLevel", null)
+    if (level != null) return level === "safe" ? ["safe"] : safeRatings
     const ratings = pref<string[]>("contentRating", safeRatings).filter((rating) => safeRatings.includes(rating))
     return ratings.length > 0 ? ratings : safeRatings
   }
@@ -187,6 +199,25 @@ function makeSource([id, lang]: [string, string]): Source {
   const originalLanguageParams = () => many("originalLanguage[]", originalLanguages().flatMap((code) => (code === "zh" ? ["zh", "zh-hk"] : [code])))
   const uuids = (key: string) => pref(key, "").split(",").map((text) => text.trim()).filter((text) => isUuid(text))
   const filters = () => filterList({ contentRating: contentRating(), originalLanguages: originalLanguages() })
+  /** "extension", "romanized" or "main"; older backups have a switch, on by default. */
+  const preferredTitle = () => pref<string | null>("preferredTitle", null) ?? (pref("preferExtensionLangTitle", true) ? "extension" : "main")
+  const authorIds = new Map<string, string>()
+
+  /** The author filter's ID: MangaDex's author search isn't ranked, so an exact name wins over the first hit. */
+  async function authorParams(chosen: Filter[]): Promise<Params> {
+    const name = chosen.find((filter) => filter.type === "text" && filter.id === "author")
+    const text = name?.type === "text" ? name.value.trim() : ""
+    if (!text) return []
+    let authorId = authorIds.get(text.toLowerCase())
+    if (!authorId) {
+      const authors = (await api<Collection<Entity<{ name: string }>>>("/author", [["name", text], ["limit", 10]])).data
+      const author = authors.find((a) => a.attributes?.name.toLowerCase() === text.toLowerCase()) ?? authors[0]
+      if (!author) throw new Error(`No author or artist found for "${text}"`)
+      authorId = author.id
+      authorIds.set(text.toLowerCase(), authorId)
+    }
+    return [["authorOrArtist", authorId]]
+  }
 
   async function mangasPage(params: Params): Promise<MangasPage> {
     const list = await collection<MangaEntity>("/manga", params)
@@ -259,15 +290,15 @@ function makeSource([id, lang]: [string, string]): Source {
     const attributes = manga.attributes!
     const titles = localized(attributes.title)
     const altTitles = (attributes.altTitles ?? []).map(localized)
-    const altTitle = (code: string) => {
-      const values = Object.values(altTitles.find((title) => title[code] != null) ?? {})
-      return values.length === 1 ? values[0] : undefined
-    }
+    const altTitle = (code: string) => altTitles.find((title) => title[code] != null)?.[code]
+    const preferred = preferredTitle()
+    const romanizedCode = preferred === "romanized" ? romanizedLanguages[attributes.originalLanguage ?? ""] : undefined
+    const romanized = romanizedCode ? titles[romanizedCode] ?? altTitle(romanizedCode) : undefined
     const mainTitle = Object.values(titles)[0]
-    const candidates = pref("preferExtensionLangTitle", true)
+    const candidates = preferred === "extension"
       ? [altTitle(dexLang), mainTitle, altTitle("en")]
       : [mainTitle, altTitle(dexLang), altTitle("en")]
-    const title = titles[dexLang] ?? candidates.find((candidate) => candidate != null) ?? ""
+    const title = romanized ?? titles[dexLang] ?? candidates.find((candidate) => candidate != null) ?? ""
 
     return {
       url: `/manga/${manga.id}`,
@@ -295,23 +326,19 @@ function makeSource([id, lang]: [string, string]): Source {
     const originalLanguage = attributes.originalLanguage ? languageName(attributes.originalLanguage, dexLang) : undefined
     if (originalLanguage) genres.push(originalLanguage)
 
+    // MangaDex's Markdown is kept: the app shows its links and emphasis.
     const description: string[] = []
     const descriptions = localized(attributes.description ?? [])
     const text = descriptions[dexLang] ?? descriptions.en
-    if (text) description.push(removeEntitiesAndMarkdown(text))
-    if (pref("altTitlesInDesc", false)) {
-      const romanized = romanizedLanguages[attributes.originalLanguage ?? ""] ?? ""
-      const altTitles = (attributes.altTitles ?? []).map(localized)
-        .filter((title) => allLanguages || title[dexLang] != null || title[romanized] != null)
-        .flatMap((title) => (Object.keys(title).length === 1 ? Object.entries(title) : []))
-        .filter(([, title]) => title)
-        .map(([code, title]) => (allLanguages ? `[${code}] ${title}` : title))
-      if (altTitles.length > 0) description.push(unescapeEntities(`Alternative titles:\n${altTitles.map((title) => `• ${title}`).join("\n")}`))
-    }
-    if (pref("finalChapterInDesc", true)) {
-      const final = [attributes.lastVolume && `Vol.${attributes.lastVolume}`, attributes.lastChapter && `Ch.${attributes.lastChapter}`].filter(Boolean)
-      if (final.length > 0) description.push(unescapeEntities(`Final chapter:\n${final.join(" ")}`))
-    }
+    if (text) description.push(unescapeEntities(text).trim())
+    // Every language's, with the main titles, since the shown one follows the preferred title.
+    const altTitles = [...new Set([localized(attributes.title), ...(attributes.altTitles ?? []).map(localized)]
+      .flatMap((title) => Object.values(title))
+      .map((title) => unescapeEntities(title).trim())
+      .filter(Boolean))]
+    if (altTitles.length > 0) description.push(`**Alternative titles:**\n${altTitles.map((title) => `• ${escapeMarkdown(title)}`).join("\n")}`)
+    const final = formatNumber(attributes.lastVolume, attributes.lastChapter)
+    if (final) description.push(`**Final chapter:** ${final}`)
 
     return {
       ...basicManga(manga, firstCover ?? coverFileName(manga)),
@@ -328,11 +355,12 @@ function makeSource([id, lang]: [string, string]): Source {
       id,
       name: "MangaDex",
       lang,
-      version: "1.0.2",
+      version: "1.0.3",
       baseUrl,
       supportsLatest: true,
       icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
       rateLimits: [{ host: "api.mangadex.org", permits: 3, periodMs: 1000 }],
+      imageHeaders: apiHeaders,
     },
 
     // Popular / Latest / Search
@@ -360,7 +388,7 @@ function makeSource([id, lang]: [string, string]): Source {
     async searchManga(page, query, filterValues) {
       const chosen = filterValues.length > 0 ? filterValues : filters()
       query = query.trim()
-      const link = /^https?:\/\/(?:[^/?#]*\.)?mangadex\.(?:org|dev)\/([^/?#]+)/i.exec(query)
+      const link = mangaDexLink.exec(query)
       const linkPrefix = link ? linkPrefixes[link[1].toLowerCase()] : undefined
       const linkId = uuidPattern.exec(query)?.[0]
       if (linkPrefix && linkId) query = linkPrefix + linkId
@@ -382,6 +410,7 @@ function makeSource([id, lang]: [string, string]): Source {
       if (query.startsWith("list:")) {
         const list = await api<{ data: Entity<unknown> }>(`/list/${query.slice(5)}`)
         const ids = (list.data.relationships ?? []).filter((r) => r.type === "manga").map((r) => r.id)
+        const author = await authorParams(chosen)
         if (ids.length === 0) throw new Error("No series in the list")
         const pageIds = ids.slice(mangaLimit * (page - 1), mangaLimit * page)
         if (pageIds.length === 0) return { mangas: [], hasNextPage: false }
@@ -390,6 +419,7 @@ function makeSource([id, lang]: [string, string]): Source {
           ["offset", 0],
           ["includes[]", "cover_art"],
           ...many("ids[]", pageIds),
+          ...author,
           ...queryParams(chosen, dexLang),
         ])
         return { mangas: result.mangas, hasNextPage: ids.length > mangaLimit * page }
@@ -407,6 +437,7 @@ function makeSource([id, lang]: [string, string]): Source {
       } else if (query) {
         params.push(["title", query.replace(/\s/g, " ")])
       }
+      if (!query.startsWith("author:")) params.push(...await authorParams(chosen))
       return mangasPage([...params, ...queryParams(chosen, dexLang)])
     },
 
@@ -460,6 +491,8 @@ function makeSource([id, lang]: [string, string]): Source {
     // Pages
 
     async getPageList(chapter) {
+      // The API has no pages for these, so a download queue doesn't ask for each.
+      if (chapter.sourceData === unavailableMemo) throw new Error("This chapter is unavailable on MangaDex")
       const chapterId = uuidFrom(chapter.url)
       const atHome = await api<{ baseUrl: string; chapter: { hash: string; data: string[]; dataSaver: string[] } }>(
         `/at-home/server/${chapterId}`,
@@ -473,6 +506,10 @@ function makeSource([id, lang]: [string, string]): Source {
 
     getFilterList() {
       return filters()
+    },
+
+    getMangaUrl(manga) {
+      return baseUrl + manga.url.replace("/manga/", "/title/")
     },
   }
 }
@@ -530,21 +567,19 @@ function toChapter(chapter: ChapterEntity, withLanguage: boolean): Chapter {
   const users = relationships.filter((r) => r.type === "user").flatMap((r) => r.attributes?.username ?? [])
   const scanlator = groups || (users.length > 0 ? `Uploaded by ${users.join(" & ")}` : "") || "No Group"
 
-  const name: string[] = []
-  if (attributes.volume) name.push(`Vol.${attributes.volume}`)
-  if (attributes.chapter) name.push(`Ch.${attributes.chapter}`)
-  if (attributes.title) {
-    if (name.length > 0) name.push("-")
-    name.push(attributes.title)
-  }
-  if (name.length === 0) name.push("Oneshot")
+  const name = [formatNumber(attributes.volume, attributes.chapter), attributes.title ?? ""].filter(Boolean).join(" - ") || "Oneshot"
 
   return {
     url: `/chapter/${chapter.id}`,
-    name: unescapeEntities(name.join(" ")),
+    name: unescapeEntities(name),
     dateUpload: parseDate(attributes.publishAt),
     scanlator: (withLanguage ? `[${attributes.translatedLanguage}] ` : "") + (attributes.isUnavailable ? "UNAVAILABLE - " : "") + scanlator,
+    sourceData: attributes.isUnavailable ? unavailableMemo : undefined,
   }
+}
+
+function formatNumber(volume: string | null | undefined, chapter: string | null | undefined): string {
+  return [volume && `Vol.${volume}`, chapter && `Ch.${chapter}`].filter(Boolean).join(" ")
 }
 
 /** "Japanese", in the source's language where the runtime knows it. */
@@ -557,13 +592,7 @@ function languageName(code: string, locale: string): string | undefined {
   }
 }
 
-
-/** Also drops the links and emphasis of MangaDex's Markdown, and what follows a "---" rule. */
-function removeEntitiesAndMarkdown(text: string): string {
-  return unescapeEntities(text)
-    .split("\n---")[0]
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
-    .replace(/\*+\s*([^*]*)\s*\*+/g, "$1")
-    .replace(/_+\s*([^_]*)\s*_+/g, "$1")
-    .trim()
+/** Titles go into Markdown, where `*Title*` would turn italic. */
+function escapeMarkdown(text: string): string {
+  return text.replace(/[\\`*_[\]]/g, "\\$&")
 }

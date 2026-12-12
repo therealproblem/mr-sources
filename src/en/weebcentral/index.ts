@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "Weeb Central" extension (v1.6.27):
+// Ported from the Keiyoushi "Weeb Central" extension (v1.6.28):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/en/weebcentral
 // Licensed under the Apache License, Version 2.0.
 
@@ -14,7 +14,7 @@ const source: Source = {
     id: "2131019126180322627", // Same as Mihon: md5("weeb central/en/1")
     name: "Weeb Central",
     lang: "en",
-    version: "1.0.3",
+    version: "1.0.4",
     baseUrl,
     supportsLatest: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/weebcentral/res/mipmap-xhdpi/ic_launcher.png",
@@ -46,7 +46,7 @@ const source: Source = {
     const mangas = document.select("article > section > a").map((element) => {
       const title = element.selectFirst("div:not([class]):last-child")?.text()
       if (title == null) throw new Error("search result without a title")
-      return { url: relativeUrl(element.attr("abs:href")), title, thumbnailUrl: cover(element) }
+      return { url: relativeUrl(element.attr("abs:href")), title: cleanTitle(title)!, thumbnailUrl: cover(element) }
     })
     return { mangas, hasNextPage: document.selectFirst("button") != null }
   },
@@ -80,11 +80,15 @@ const source: Source = {
 
     // Newest first.
     const elements = document.select("div[x-data] > a")
-    return elements.map((element, index) => {
+    const names = elements.map((element) => {
       const name = element.selectFirst("span.flex > span")?.text()
       if (name == null) throw new Error("chapter without a name")
-      // Season-numbered series restart at 1 each season, so number them by position instead.
-      const usesSeasons = /(Season|S)\s*\d+/i.test(name)
+      return name
+    })
+    // Season-numbered series restart at 1 each season, so number them all by position instead.
+    const usesSeasons = names.some((name) => /\b(Season|S)\s*\d+/i.test(name))
+    return elements.map((element, index) => {
+      const name = names[index]
       const isOfficial = element.select("img").some((img) => img.attr("src").toLowerCase().includes("official"))
       const datetime = element.selectFirst("time[datetime]")?.attr("datetime")
 

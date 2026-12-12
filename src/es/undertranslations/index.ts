@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "6130972683394103021",
     name: "UnderTranslations",
     lang: "es",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://undertranslations.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/undertranslations/res/mipmap-xhdpi/ic_launcher.png",
   },

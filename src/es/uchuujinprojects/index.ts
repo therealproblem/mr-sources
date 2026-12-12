@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3953107753690791431",
     name: "Uchuujin Projects",
     lang: "es",
-    version: "1.0.3",
+    version: "1.1.3",
     baseUrl: "https://uchuujinmangas.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/uchuujinprojects/res/mipmap-xhdpi/ic_launcher.png",

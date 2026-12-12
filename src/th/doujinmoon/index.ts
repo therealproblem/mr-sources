@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1953904877869380978",
     name: "Doujin Moon",
     lang: "th",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://doujinmoon.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/doujinmoon/res/mipmap-xhdpi/ic_launcher.png",

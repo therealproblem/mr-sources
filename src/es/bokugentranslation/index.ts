@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1598762687295904337",
     name: "BokugenTranslation",
     lang: "es",
-    version: "1.0.19",
+    version: "1.1.19",
     baseUrl: "https://bokugents.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/bokugentranslation/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "bokugents.com", permits: 3, periodMs: 1000 }],

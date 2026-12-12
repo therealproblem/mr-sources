@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "Manhwa-raw" extension (madara theme, v1.6.3):
+// Ported from the Keiyoushi "Manhwa-raw" extension (madara theme, v1.6.4):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/all/manhwadashraw
 // Licensed under the Apache License, Version 2.0.
 // Its search, which the theme can't express, is here; the theme handles everything else.
@@ -13,16 +13,17 @@ const options = {
     id: "5617855959190673282",
     name: "Manhwa-raw",
     lang: "all",
-    version: "1.4.3",
+    version: "1.5.4",
     baseUrl,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/manhwadashraw/res/mipmap-xhdpi/ic_launcher.png",
   },
   ajax: false,
-  chapterDateFormat: { pattern: "dd/MM/yyyy", locale: "en" },
   mangaDetailsSelectorStatus: "div.post-content_item:contains(Status) > div.summary-content",
   mangaDetailsSelectorDescription: "div.post-content_item:contains(Summary) div.summary-container",
-  pageListParseSelector: "div.page-break img.wp-manga-chapter-img",
+  pageListParseSelector: ".reading-content img.wp-manga-chapter-img",
+  titleHasTypeSuffix: true,
+  chapterDatesWithoutYear: true,
 }
 
 const source = madara(options)

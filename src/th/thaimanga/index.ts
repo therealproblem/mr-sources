@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "6145049378633382077",
     name: "ThaiManga",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://www.thaimanga.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/thaimanga/res/mipmap-xhdpi/ic_launcher.png",

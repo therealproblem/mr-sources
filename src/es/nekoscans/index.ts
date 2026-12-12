@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8396340084333456288",
     name: "NekoScans",
     lang: "es",
-    version: "1.0.8",
+    version: "1.1.8",
     baseUrl: "https://nekoproject.org",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/nekoscans/res/mipmap-xhdpi/ic_launcher.png",

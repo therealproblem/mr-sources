@@ -8,7 +8,7 @@ const lockedChapterSelector = "span[data-mrh-locked]"
 
 export default mangathemesia({
   info: {
-    id: "1475942648540931708", name: "Koreli Scans", lang: "tr", version: "1.0.20", baseUrl: "https://www.nabicix.com",
+    id: "1475942648540931708", name: "Koreli Scans", lang: "tr", version: "1.1.20", baseUrl: "https://www.nabicix.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/koreliscans/res/mipmap-xhdpi/ic_launcher.png",
   },
   chapterFromElement(chapter, element) {

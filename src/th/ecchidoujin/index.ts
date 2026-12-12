@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "7257262636858275074",
     name: "Ecchi-Doujin",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://ecchi-doujin.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/ecchidoujin/res/mipmap-xhdpi/ic_launcher.png",

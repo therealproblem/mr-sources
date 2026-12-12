@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8834320474567176246",
     name: "Kanzenin",
     lang: "id",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://kanzenin.info",
     nsfw: true,
   },

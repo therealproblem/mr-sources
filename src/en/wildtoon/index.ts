@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "4082152694771839662",
     name: "Wildtoon",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://wildtoon.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/wildtoon/res/mipmap-xhdpi/ic_launcher.png",

@@ -5,6 +5,7 @@
 // random URL parts, the paid-chapter setting, related manga and the view counts sent back to
 // the site.
 
+import { attributeEndingWith } from "./attributes"
 import { base64Decode, fetchPage, javaDateParser, queryString, relativeUrl, utf8Decode, type Chapter, type Filter, type HTMLNode, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
 
 export interface MangaThemesiaOptions {
@@ -35,6 +36,8 @@ export interface MangaThemesiaOptions {
   chapterListSelector?: string
   /** Kotlin's `chapterFromElement` override: changes, or with undefined leaves out, each chapter parsed from its element. */
   chapterFromElement?: (chapter: Chapter, element: HTMLNode) => Chapter | undefined
+  /** Attributes an image's address is read from, first found wins; "*src" matches any attribute ending in "src". */
+  imageAttributes?: string[]
 }
 
 const selector = (template: string, words: string[]) => words.map((word) => template.replaceAll("%s", word)).join(", ")
@@ -98,12 +101,13 @@ const projectOptions: [string, string][] = [["Show all manga", ""], ["Show only 
 const options = (list: [string, string][]) => list.map(([label, value]) => ({ label, value }))
 const removeEmptyPlaceholder = (text: string | undefined) => !text?.trim() || ["-", "N/A", "n/a", "Unknown"].includes(text) ? undefined : text
 
-/** The image URL from the first of `data-lazy-src`, `data-src`, `data-cfsrc` and `src` it has. */
-function imgAttr(element: HTMLNode | null | undefined): string {
+/** The image URL from the first of `attributes` it has, `src` by default. */
+function imgAttr(element: HTMLNode | null | undefined, attributes = ["data-lazy-src", "data-src", "data-cfsrc", "src"]): string {
   if (!element) return ""
-  if (element.hasAttr("data-lazy-src")) return element.absUrl("data-lazy-src")
-  if (element.hasAttr("data-src")) return element.absUrl("data-src")
-  if (element.hasAttr("data-cfsrc")) return element.absUrl("data-cfsrc")
+  for (const pattern of attributes) {
+    const name = pattern.startsWith("*") ? attributeEndingWith(element, pattern.slice(1)) : pattern
+    if (name && element.hasAttr(name)) return element.absUrl(name)
+  }
   return element.absUrl("src")
 }
 
@@ -120,6 +124,7 @@ export function mangathemesia(o: MangaThemesiaOptions): Source {
   const baseUrl = info.baseUrl.replace(/\/$/, "")
   const lang = info.lang === "all" ? "en" : info.lang
   const directory = o.mangaUrlDirectory ?? "/manga"
+  const imageAttributes = o.imageAttributes
   const s = { ...defaults, ...Object.fromEntries(Object.entries(o).filter(([key, value]) => key in defaults && value !== undefined)) } as typeof defaults
   const datePattern = o.chapterDateFormat?.pattern ?? o.datePattern ?? "MMMM d, yyyy"
   const localDate = javaDateParser(datePattern, o.chapterDateFormat?.locale ?? lang)
@@ -158,7 +163,7 @@ export function mangathemesia(o: MangaThemesiaOptions): Source {
       const links = element.select("a")
       const href = firstAttr(links, "href")
       if (!href) return []
-      return [{ url: relativeUrl(links.find((a) => a.hasAttr("href"))!.absUrl("href") || href), title: firstAttr(links, "title"), thumbnailUrl: imgAttr(element.selectFirst("img")) || undefined }]
+      return [{ url: relativeUrl(links.find((a) => a.hasAttr("href"))!.absUrl("href") || href), title: firstAttr(links, "title"), thumbnailUrl: imgAttr(element.selectFirst("img"), imageAttributes) || undefined }]
     })
     const next = s.searchMangaNextPageSelector ? document.selectFirst(s.searchMangaNextPageSelector) : null
     return { mangas, hasNextPage: next != null }
@@ -188,7 +193,7 @@ export function mangathemesia(o: MangaThemesiaOptions): Source {
         return lower.charAt(0).toLocaleUpperCase(lang) + lower.slice(1)
       }).filter(Boolean),
       status: parseStatus(details.selectFirst(s.seriesStatusSelector)?.text()),
-      thumbnailUrl: imgAttr(details.select(s.seriesThumbnailSelector)[0]) || undefined,
+      thumbnailUrl: imgAttr(details.select(s.seriesThumbnailSelector)[0], imageAttributes) || undefined,
     }
   }
 
@@ -212,7 +217,7 @@ export function mangathemesia(o: MangaThemesiaOptions): Source {
   }
 
   function pages(document: HTMLNode): { url: string }[] {
-    const html = document.select(s.pageSelector).map(imgAttr).filter(Boolean)
+    const html = document.select(s.pageSelector).map((img) => imgAttr(img, imageAttributes)).filter(Boolean)
     if (html.length) return html.map((url) => ({ url }))
     // Some sites load their pages from a script: "ts_reader.run({" in base64, or in the page.
     const script = document.selectFirst("script[src^=data:text/javascript;base64,dHNfcmVhZGVyLnJ1bih7]")

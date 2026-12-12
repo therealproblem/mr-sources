@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8174267898467838103",
     name: "สดใสเมะ",
     lang: "th",
-    version: "1.0.2",
+    version: "1.1.2",
     baseUrl: "https://www.xn--l3c0azab5a2gta.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/sodsaime/res/mipmap-xhdpi/ic_launcher.png",

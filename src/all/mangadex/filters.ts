@@ -15,6 +15,7 @@ export interface FilterDefaults {
 
 export function filterList(defaults: FilterDefaults): Filter[] {
   return [
+    { type: "text", id: "author", name: "Author or artist", value: "" },
     { type: "checkboxes", id: "hasAvailableChapters", name: "Availability", options: [{ label: "Has available chapters", value: "true" }], checked: [] },
     {
       type: "checkboxes", id: "originalLanguage", name: "Original language",
@@ -198,6 +199,7 @@ export const tagGroups: { id: string; name: string; tags: FilterOption[] }[] = [
       tag("2d1f5d56-a1e5-4d0d-a961-2193588b08ec", "Loli"),
       tag("85daba54-a71c-4554-8a28-9901a8b0afad", "Mafia"),
       tag("a1f53773-c69a-4ce5-8cab-fffcd90b1565", "Magic"),
+      tag("cb562697-929f-4d28-9d66-6d3995bf2592", "Mahjong"),
       tag("799c202e-7daa-44eb-9cf7-8a3c0441531e", "Martial Arts"),
       tag("ac72833b-c4e9-4878-b9db-6c8a4a99444a", "Military"),
       tag("dd1f77c5-dea9-4e2b-97ae-224af09caf99", "Monster Girls"),

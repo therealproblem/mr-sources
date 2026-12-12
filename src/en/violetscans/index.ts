@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9079184529211162476",
     name: "Violet Scans",
     lang: "en",
-    version: "1.0.6",
+    version: "1.1.6",
     baseUrl: "https://violetmanga.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/violetscans/res/mipmap-xhdpi/ic_launcher.png",
   },

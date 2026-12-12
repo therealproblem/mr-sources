@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "831567442922111170",
     name: "Izanami Scans",
     lang: "id",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://izanamiscans.my.id",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/izanamiscans/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "izanamiscans.my.id", permits: 3, periodMs: 1000 }],

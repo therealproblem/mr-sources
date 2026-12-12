@@ -6,10 +6,11 @@
 // site, and the answer to Imunify360's WebShield bot check (`answerWebShield`), which no site
 // showed in testing.
 
+import { attributeEndingWith } from "./attributes"
 import { aesCbcDecrypt, base64Decode, evpBytesToKey, formBody, hexDecode, javaDateParser, parseRelativeOrAbsolute, queryString, relativeUrl, send, utf8Decode, utf8Encode, type Chapter, type Filter, type HTMLNode, type HTTPRequest, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
 
 /** How a site lists a manga's chapters (Kotlin's `ChapterMode`). */
-export type ChapterMode = "MangaPage" | "AdminAjax" | "MangaAjax" | "MangaAjaxPaginated" | "MangaAjaxQuery"
+export type ChapterMode = "MangaPage" | "AdminAjax" | "AdminAjaxGetChapters" | "MangaAjax" | "MangaAjaxPaginated" | "MangaAjaxQuery"
 
 export interface MadaraOptions {
   info: SourceInfo
@@ -42,8 +43,20 @@ export interface MadaraOptions {
   chapterNameSelector?: string
   chapterUrlSelector?: string
   chapterDateSelector?: string
+  /** Kotlin's `titleHasTypeSuffix`: details titles end in the series type, "Title >> MANHWA". */
+  titleHasTypeSuffix?: boolean
+  /** Kotlin's `chapterDatesWithoutYear`: chapter dates shown as MM/dd. */
+  chapterDatesWithoutYear?: boolean
   pageListParseSelector?: string
   filterGenresSelector?: string
+  /** Attributes an image's address is read from, first found wins; "*src" matches any attribute ending in "src". */
+  imageAttributes?: string[]
+  /** Drops WordPress size suffixes ("-175x238") from cover addresses. */
+  fullSizeCovers?: boolean
+  /** Kotlin's `supportsFilterFetching`: false skips loading the genre list for filters. */
+  supportsFilterFetching?: boolean
+  /** A page whose address contains one of these is a login or password page: asks the reader to log in. */
+  loginUrlMarkers?: string[]
   /** Kotlin's `chapterDateFormat`: a DateTimeFormatter pattern and locale. */
   chapterDateFormat?: { pattern: string; locale?: string }
   /** Instead of `chapterDateFormat`. */
@@ -56,6 +69,10 @@ export interface MadaraOptions {
   details?: (document: HTMLNode, details: Partial<Manga>) => Partial<Manga>
   /** Kotlin's `fetchChapters` override; `parse` is the theme's chapter list parsing. */
   fetchChapters?: (mangaPath: string, id: string, parse: (document: HTMLNode) => Chapter[]) => Promise<Chapter[]>
+  /** Kotlin's `getSearchMangaList` override; `theme` has the archive helpers it reuses. */
+  getSearchMangaList?: (page: number, query: string, filters: Filter[], theme: ArchiveHelpers) => Promise<MangasPage>
+  /** Kotlin's `fetchChapterDocument` override; `fetch` is the theme's chapter page request. */
+  fetchChapterDocument?: (chapterUrl: string, fetch: (url: string) => Promise<HTMLNode>) => Promise<HTMLNode>
 
   // Madara (AJAX)
   pageSize?: number
@@ -71,6 +88,14 @@ export interface MadaraOptions {
   archiveUrl?: (path: string, page: number, params: [string, string][]) => string
   /** Page N of a search: /page/N/?s=… by default. */
   searchUrl?: (page: number, params: [string, string][]) => string
+}
+
+/** MadaraNoAjax's archive helpers, for a site's own search. */
+export interface ArchiveHelpers {
+  archivePage(page: number, order: string, path?: string, query?: string): Promise<MangasPage>
+  /** A listing page's manga, read with the theme's archive selectors, and whether there's a next page. */
+  archiveList(url: string): Promise<MangasPage>
+  searchUrl(page: number, params: [string, string][]): string
 }
 
 /** A genre as the site links it, kept as filter data and in a manga's sourceData. */
@@ -95,11 +120,16 @@ const statuses: [MangaStatus, string[]][] = [
 ]
 const toStatus = (text: string): MangaStatus => statuses.find(([, words]) => words.some((w) => text.toLowerCase().includes(w)))?.[0] ?? "unknown"
 
-/** The image URL in the first lazy-load attribute set, or the largest in a srcset. */
-function imageFromElement(img: HTMLNode): string | undefined {
-  for (const name of ["data-src", "data-lazy-src", "data-lzl-src", "data-cfsrc", "data-manga-src"]) {
-    if (img.hasAttr(name)) return img.absUrl(name)
+const lazyAttributes = ["data-src", "data-lazy-src", "data-lzl-src", "data-cfsrc", "data-manga-src"]
+
+/** The image URL in the first of `attributes` set, or the largest in a srcset. Addresses are trimmed: absUrl fails on leading spaces. */
+export function imageFromElement(img: HTMLNode, attributes = lazyAttributes): string | undefined {
+  for (const pattern of attributes) {
+    const name = pattern.startsWith("*") ? attributeEndingWith(img, pattern.slice(1)) : pattern
+    const value = name && img.hasAttr(name) ? img.attr(name).trim() : ""
+    if (value) return /^https?:\/\//.test(value) ? value : img.absUrl(name!) || undefined
   }
+  if (attributes !== lazyAttributes) return img.absUrl("src") || undefined
   if (img.hasAttr("srcset")) {
     const candidates = img.attr("srcset").split(",").map((c) => c.trim().split(/\s+/, 2)).filter((c) => /^https?:\/\/\S+$/.test(c[0]))
     const sized = candidates.flatMap((c) => { const m = /^(\d+(?:\.\d+)?)[wx]$/.exec(c[1] ?? ""); return m ? [[c[0], Number(m[1])] as [string, number]] : [] })
@@ -147,6 +177,12 @@ export function madara(options_: MadaraOptions): Source {
   const dateFormat = o.chapterDateFormat ?? { pattern: "MMMM d, yyyy", locale: "en" }
   const formatParser = javaDateParser(dateFormat.pattern, dateFormat.locale ?? "en")
   const parseDate = o.parseDate ?? ((text: string) => formatParser(text) ?? (/^en\b/.test(dateFormat.locale ?? "en") ? parseEnglishDate(text) : undefined))
+  const imageAttributes = o.imageAttributes ?? lazyAttributes
+  const image = (img: HTMLNode) => imageFromElement(img, imageAttributes)
+  const cover = (img: HTMLNode) => o.fullSizeCovers ? image(img)?.replace(/-\d+x\d+(?=\.\w+$)/, "") : image(img)
+  function checkLogin(url: string) {
+    if (o.loginUrlMarkers?.some((marker) => url.includes(marker))) throw new Error("Log in to the site in the web view, then try again.")
+  }
   const updating = o.updatingRegex ?? /Updating|Atualizando/i
   const isUpdating = (text: string) => updating.test(text)
 
@@ -154,6 +190,7 @@ export function madara(options_: MadaraOptions): Source {
 
   async function get(url: string): Promise<{ document: HTMLNode; url: string; status: number }> {
     const response = await send(url)
+    checkLogin(response.url)
     return { document: Honya.parseHTML(response.body, response.url), url: response.url, status: response.status }
   }
 
@@ -161,6 +198,7 @@ export function madara(options_: MadaraOptions): Source {
     const form = formBody(fields)
     const request: HTTPRequest = { url, method: "POST", body: form.body, headers: { ...form.headers, ...xhr } }
     const response = allowStatus ? await Honya.request(request) : await send(request)
+    checkLogin(response.url)
     return { document: Honya.parseHTML(response.body, response.url), status: response.status }
   }
 
@@ -204,6 +242,7 @@ export function madara(options_: MadaraOptions): Source {
     if (path) {
       const requested = absolute(path)
       const response = await Honya.request(requested)
+      checkLogin(response.url)
       const ok = response.status >= 200 && response.status < 300
       const same = sameUrl(response.url, requested)
       if (ok && (same || !supportsPostId)) return { document: Honya.parseHTML(response.body, response.url), url: response.url }
@@ -236,7 +275,7 @@ export function madara(options_: MadaraOptions): Source {
     return {
       url: supportsPostId && id ? id : path,
       title: (o.archiveTitleSelector ? element.selectFirst(o.archiveTitleSelector)?.text() : undefined) ?? link.text(),
-      thumbnailUrl: img ? imageFromElement(img) : undefined,
+      thumbnailUrl: img ? cover(img) : undefined,
       sourceData: JSON.stringify({ path } satisfies MangaMemo),
     }
   }
@@ -319,7 +358,11 @@ export function madara(options_: MadaraOptions): Source {
     const params: [string, string][] = []
     if (order) params.push([orderParameter, order])
     if (query) params.push([searchParameter, query])
-    const { document } = await get(archiveUrl(path, page, params))
+    return archiveList(archiveUrl(path, page, params))
+  }
+
+  async function archiveList(url: string): Promise<MangasPage> {
+    const { document } = await get(url)
     return { mangas: parseArchive(document), hasNextPage: document.selectFirst(nextPageSelector) != null }
   }
 
@@ -337,7 +380,7 @@ export function madara(options_: MadaraOptions): Source {
       if (!link || !href) return []
       const img = element.selectFirst("img")
       const title = (o.archiveTitleSelector ? element.selectFirst(o.archiveTitleSelector)?.text() : undefined) ?? link.text()
-      return [{ title, path: pathOf(href), thumbnailUrl: img ? imageFromElement(img) : undefined }]
+      return [{ title, path: pathOf(href), thumbnailUrl: img ? cover(img) : undefined }]
     })
     const card = (c: typeof cards[number], id: string): Manga => ({ url: id, title: c.title, thumbnailUrl: c.thumbnailUrl, sourceData: JSON.stringify({ path: c.path } satisfies MangaMemo) })
     if (!supportsPostId) return { mangas: cards.map((c) => card(c, c.path)), hasNextPage }
@@ -384,7 +427,7 @@ export function madara(options_: MadaraOptions): Source {
     const paragraphs = descriptionElement?.select("p") ?? []
     // shortcut: paragraphs stay plain text (Kotlin keeps their bold/italic/links as Markdown); port toMarkdown if a site needs it.
     let description = paragraphs.length ? paragraphs.map((p) => p.text()).join("\n\n") : descriptionElement?.text()
-    const title = document.selectFirst(o.mangaDetailsSelectorTitle ?? "div.post-title h3, div.post-title h1, #manga-title > h1")?.ownText() || undefined
+    const title = document.selectFirst(o.mangaDetailsSelectorTitle ?? "div.post-title h3, div.post-title h1, #manga-title > h1")?.ownText().replace(o.titleHasTypeSuffix ? /\s*>>\s*\S+$/ : /(?!)/, "") || undefined
     const alternative = document.selectFirst(o.altNameSelector ?? ".post-content_item:contains(Alt) .summary-content")?.ownText().trim()
     if (alternative && alternative !== title && !isUpdating(alternative)) description = [description, `**Alternative Names:**\n- ${alternative}`].filter(Boolean).join("\n\n")
     const thumbnail = document.selectFirst(o.mangaDetailsSelectorThumbnail ?? "div.summary_image img")
@@ -404,7 +447,7 @@ export function madara(options_: MadaraOptions): Source {
       author: names(o.mangaDetailsSelectorAuthor ?? "div.author-content > a, div.manga-authors > a"),
       artist: names(o.mangaDetailsSelectorArtist ?? "div.artist-content > a"),
       description,
-      thumbnailUrl: thumbnail ? imageFromElement(thumbnail) : undefined,
+      thumbnailUrl: thumbnail ? cover(thumbnail) : undefined,
       status: statusElements.length ? toStatus(statusElements[statusElements.length - 1].text()) : "unknown",
       genres: genres.filter((g) => !seen.has(g.toLowerCase()) && seen.add(g.toLowerCase())),
       sourceData: JSON.stringify(memo),
@@ -412,6 +455,36 @@ export function madara(options_: MadaraOptions): Source {
   }
 
   function parseChapterList(document: HTMLNode, mangaPath: string): Chapter[] {
+    const chapters = parseChapterElements(document, mangaPath)
+    if (o.chapterDatesWithoutYear) placeDatesInYears(chapters)
+    return chapters
+  }
+
+  /** "MM/dd" as the latest such day not after today. */
+  function parseMonthDay(text: string | undefined): number | undefined {
+    const match = /^\s*(\d{2})\/(\d{2})\s*$/.exec(text ?? "")
+    if (!match) return undefined
+    const today = new Date()
+    let date = Date.UTC(today.getUTCFullYear(), +match[1] - 1, +match[2])
+    if (date > today.getTime()) date = Date.UTC(today.getUTCFullYear() - 1, +match[1] - 1, +match[2])
+    return date
+  }
+
+  /** Newest first: an older chapter whose day falls after the newer one's is from an earlier year. */
+  function placeDatesInYears(chapters: Chapter[]) {
+    let newer: number | undefined
+    for (const chapter of chapters) {
+      if (!chapter.dateUpload) continue
+      const d = new Date(chapter.dateUpload)
+      let year = d.getUTCFullYear()
+      let date = Date.UTC(year, d.getUTCMonth(), d.getUTCDate())
+      while (newer !== undefined && date > newer) date = Date.UTC(--year, d.getUTCMonth(), d.getUTCDate())
+      chapter.dateUpload = date
+      newer = date
+    }
+  }
+
+  function parseChapterElements(document: HTMLNode, mangaPath: string): Chapter[] {
     return document.select(o.chapterListSelector ?? "li.wp-manga-chapter").flatMap((element): Chapter[] => {
       const link = element.selectFirst(o.chapterUrlSelector ?? "a")
       // Locked premium chapters link to "#" until bought, which would resolve to the manga page.
@@ -423,7 +496,7 @@ export function madara(options_: MadaraOptions): Source {
       return [{
         url: slug,
         name: (o.chapterNameSelector ? element.selectFirst(o.chapterNameSelector)?.text() : undefined) ?? link.text(),
-        dateUpload: parseRelativeOrAbsolute(date, parseDate),
+        dateUpload: (o.chapterDatesWithoutYear ? parseMonthDay(date) : undefined) ?? parseRelativeOrAbsolute(date, parseDate),
         sourceData: JSON.stringify({ mangaPath }),
       }]
     })
@@ -438,6 +511,13 @@ export function madara(options_: MadaraOptions): Source {
         return parseChapterList(mangaPage, mangaPath)
       case "AdminAjax":
         return parseChapterList((await post(`${baseUrl}/wp-admin/admin-ajax.php`, [["action", "manga_get_chapters"], ["manga", id]])).document, mangaPath)
+      case "AdminAjaxGetChapters": {
+        const form = formBody([["action", "wp-manga-get-chapters"], ["manga_id", id], ["offset", "0"]])
+        const response = await send({ url: `${baseUrl}/wp-admin/admin-ajax.php`, method: "POST", body: form.body, headers: { ...form.headers, ...xhr } })
+        const { data } = JSON.parse(response.body) as { data: { html?: string | null; message?: string | null } }
+        if (data.html == null) throw new Error(data.message ?? "No chapter list")
+        return parseChapterList(Honya.parseHTML(data.html, baseUrl), mangaPath)
+      }
       case "MangaAjax":
         return parseChapterList((await post(ajaxUrl, [])).document, mangaPath)
       case "MangaAjaxPaginated": {
@@ -530,6 +610,7 @@ export function madara(options_: MadaraOptions): Source {
     },
 
     async searchManga(page, query, filters) {
+      if (o.getSearchMangaList) return o.getSearchMangaList(page, query, filters, { archivePage, archiveList, searchUrl })
       if (ajax) {
         const fields = ajaxSearchFields(filters)
         if (!query.trim()) return ajaxList(page, fields)
@@ -580,7 +661,8 @@ export function madara(options_: MadaraOptions): Source {
         if (!mangaPath || chapter.url.includes("/")) throw new Error("Refresh the chapter list.")
         url = `${baseUrl}${mangaPath.replace(/\/$/, "")}/${chapter.url}/`
       }
-      let { document } = await get(url)
+      const fetch = async (url: string) => (await get(url)).document
+      let document = o.fetchChapterDocument ? await o.fetchChapterDocument(url, fetch) : await fetch(url)
       if (document.selectFirst("#single-pager") != null) {
         document = (await get(`${url}${url.includes("?") ? "&" : "?"}style=list`)).document
       }
@@ -588,7 +670,7 @@ export function madara(options_: MadaraOptions): Source {
       if (protector) return protectedPages(protector).map((image) => ({ url: image }))
       const pages = document.select(o.pageListParseSelector ?? "div.page-break, li.blocks-gallery-item, .reading-content .text-left:not(:has(.blocks-gallery-item))").flatMap((element) => {
         const img = element.selectFirst("img")
-        const src = img ? imageFromElement(img) : undefined
+        const src = img ? image(img) : undefined
         return src ? [{ url: src }] : []
       })
       // The notice WP Manga shows guests on chapters set to need an account.
@@ -601,6 +683,7 @@ export function madara(options_: MadaraOptions): Source {
     },
 
     async fetchFilterData() {
+      if (o.supportsFilterFetching === false) return []
       const { document } = await get(`${baseUrl}/${subString}/`)
       const links = document.select(o.filterGenresSelector ?? "div.genres").flatMap((e) => e.select(`a[href*='/${genreDirectory}/']`))
       const seen = new Set<string>()

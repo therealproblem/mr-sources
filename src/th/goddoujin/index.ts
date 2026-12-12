@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3638625079908519060",
     name: "God-Doujin",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://god-doujin.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/goddoujin/res/mipmap-xhdpi/ic_launcher.png",

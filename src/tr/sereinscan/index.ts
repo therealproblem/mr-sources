@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1993924607457500259",
     name: "Serein Scan",
     lang: "tr",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://sereinscan.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/sereinscan/res/mipmap-xhdpi/ic_launcher.png",
   },

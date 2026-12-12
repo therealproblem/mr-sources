@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3003360347791538503",
     name: "Komikmu",
     lang: "id",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://komikmu.top",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/komikmu/res/mipmap-xhdpi/ic_launcher.png",

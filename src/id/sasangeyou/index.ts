@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1153502662292268302",
     name: "Sasangeyou",
     lang: "id",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://sasangeyou.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/sasangeyou/res/mipmap-xhdpi/ic_launcher.png",

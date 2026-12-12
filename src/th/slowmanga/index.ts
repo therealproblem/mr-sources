@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3894617311216312574",
     name: "Slow Manga",
     lang: "th",
-    version: "1.0.2",
+    version: "1.1.2",
     baseUrl: "https://www.slow-manga.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/slowmanga/res/mipmap-xhdpi/ic_launcher.png",

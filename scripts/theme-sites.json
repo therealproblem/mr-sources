@@ -34,6 +34,7 @@
     "en/murimscan": "no pages to test",
     "en/razure": "no manga to test",
     "en/rizzcomicunoriginal": "popular p1: HTTP 500",
+    "en/s2manga": "popular p1: A server with the specified hostname could not be found.",
     "en/spmanhwa": "popular p1: The network connection was lost.",
     "en/topmanhuanet": "popular p1: HTTP 403",
     "en/zinmanga": "page image: Zinmanga isn't an image.",
@@ -67,6 +68,7 @@
     "ja/rawbaka": "no manga to test",
     "ja/youngchampion": "popular p1: HTTP 403",
     "pt/arthurscan": "popular p1: arthurscan.xyz is still asking for verification. Try opening it in the web view.",
+    "pt/minitwoscan": "popular p1: HTTP 403",
     "pt/mrtenzus": "page image: MR Tenzus isn't an image.",
     "pt/temakimangas": "no manga to test",
     "pt/tiamanhwa": "popular p1: HTTP 403",
@@ -75,6 +77,7 @@
     "th/finmanga": "cover image: data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALA).",
     "th/makimaaaaa": "popular p1: HTTP 404",
     "tr/amangaplanet": "page image: Amanga Planet isn't an image.",
+    "tr/averisfansub": "popular p1: A TLS error caused the secure connection to fail.",
     "tr/caprazmanga": "popular p1: cannot parse response",
     "tr/gaiatoon": "no pages to test",
     "tr/hayalistic": "popular p1: hayalistic.online is still asking for verification. Try opening it in the web view.",
@@ -100,5 +103,197 @@
     "ar/mangalionz": 1,
     "ar/mangaspark": 1,
     "en/mangaforfreecom": 1
+  },
+  "translated": {
+    "ar/comicverse": {
+      "replaces": {
+        "getChapterFeedUrl": "398f7a9276"
+      },
+      "options": {
+        "chapterFeedLabel": {
+          "selector": "[data-label]",
+          "attribute": "data-label"
+        }
+      }
+    },
+    "en/kissmangain": {
+      "replaces": {
+        "imageFromElement": "8e0552a467"
+      },
+      "options": {},
+      "note": "only trimmed the address; the theme always does"
+    },
+    "en/mangagg": {
+      "replaces": {
+        "imageFromElement": "8d2fb01224"
+      },
+      "options": {},
+      "note": "the theme's attribute list, trimmed"
+    },
+    "en/s2manga": {
+      "replaces": {
+        "imageFromElement": "8e0552a467"
+      },
+      "options": {},
+      "note": "only trimmed the address; the theme always does"
+    },
+    "en/webtoonxyz": {
+      "replaces": {
+        "thumbnailOriginalUrlRegex": "4f9b7f6e4b",
+        "processThumbnail": "59259fad5b"
+      },
+      "options": {
+        "fullSizeCovers": true
+      }
+    },
+    "es/begatranslation": {
+      "replaces": {
+        "processThumbnail": "7c17647b88"
+      },
+      "options": {
+        "fullSizeCovers": true
+      }
+    },
+    "id/komikdewasa": {
+      "replaces": {
+        "configureClient": "0588e366a0"
+      },
+      "options": {
+        "imageHeaders": {
+          "Accept": "image/avif,image/webp,image/png,image/jpeg,*/*",
+          "Sec-Fetch-Dest": "image",
+          "Sec-Fetch-Mode": "no-cors",
+          "Sec-Fetch-Site": "same-site"
+        }
+      },
+      "note": "acceptHeaderInterceptor: these headers on image requests"
+    },
+    "id/manhwadesu": {
+      "replaces": {
+        "imgAttr": "d1bd8305ba"
+      },
+      "options": {
+        "imageAttributes": [
+          "*original-src",
+          "data-lazy-src",
+          "data-src",
+          "src"
+        ]
+      }
+    },
+    "id/ngomik": {
+      "replaces": {
+        "userAgent": "0727a7e5c0",
+        "configureHeaders": "fd05618d51"
+      },
+      "options": {},
+      "note": "an old desktop Chrome User-Agent; the app sends its own"
+    },
+    "pt/apenasumafa": {
+      "replaces": {
+        "getChapterFeedUrl": "9c69f81444"
+      },
+      "options": {
+        "chapterFeedLabel": {
+          "selector": ".chapter_get",
+          "attribute": "data-labelchapter"
+        }
+      }
+    },
+    "pt/hotcabaretscan": {
+      "replaces": {
+        "configureClient": "636a95def2",
+        "checkPasswordProtectedIntercept": "9e42e6f2dc"
+      },
+      "options": {
+        "rateLimit": {
+          "permits": 1,
+          "periodMs": 2000
+        },
+        "loginUrlMarkers": [
+          "password-protected"
+        ]
+      }
+    },
+    "pt/pinkrosa": {
+      "replaces": {
+        "getChapterFeedUrl": "c800acfd99",
+        "companion": "3957466aef"
+      },
+      "options": {
+        "chapterFeedLabel": {
+          "selector": ".chapter_get",
+          "attribute": "data-labelchapter"
+        }
+      },
+      "note": "the companion's THUMBNAIL_REGEX is unused"
+    },
+    "pt/pinkseaunicorn": {
+      "replaces": {
+        "configureClient": "a20227b972",
+        "checkPasswordProtectedIntercept": "c0b50ef3b0"
+      },
+      "options": {
+        "rateLimit": {
+          "permits": 1,
+          "periodMs": 2000
+        },
+        "loginUrlMarkers": [
+          "password-protected"
+        ]
+      }
+    },
+    "th/one668manga": {
+      "replaces": {
+        "configureHeaders": "24d19541d5"
+      },
+      "options": {
+        "imageHeaders": {
+          "Referer": ""
+        }
+      },
+      "note": "removes Referer; the app only sends one with images"
+    },
+    "tr/averisfansub": {
+      "replaces": {
+        "processThumbnail": "2261847d0b",
+        "getMangasByUrl": "9965855042",
+        "getMangaByUrl": "80b1607fd0",
+        "siteSegments": "82bf94747c",
+        "companion": "1bf99fd3a8"
+      },
+      "options": {
+        "fullSizeCovers": true
+      },
+      "note": "opening by URL isn't part of a Honya source"
+    },
+    "tr/niverafansub": {
+      "replaces": {
+        "configureClient": "588a7110a5"
+      },
+      "options": {
+        "loginUrlMarkers": [
+          "/bilgilendirme"
+        ]
+      }
+    },
+    "tr/tonizutoon": {
+      "replaces": {
+        "configureClient": "5d6ded0492",
+        "loginCheckInterceptor": "340805c5eb"
+      },
+      "options": {
+        "loginUrlMarkers": [
+          "/giris-uyari/"
+        ]
+      }
+    },
+    "ar/mangaspark": {
+      "replaces": {
+        "configureClient": "aa2723bce8"
+      },
+      "options": {},
+      "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
+    }
   }
 }

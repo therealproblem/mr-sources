@@ -1,15 +1,11 @@
-// Ported from the Keiyoushi "NineHentai" extension:
+// Ported from the Keiyoushi "NineHentai" extension (v1.6.2):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/en/ninehentai
 // Licensed under the Apache License, Version 2.0.
 
 import { fetchPage, parseRelativeDate, send, type Filter, type Manga, type MangasPage, type Source } from "../../../sdk"
 
 const baseUrl = "https://9hentai.so"
-// The API's image_server still points old galleries at a dead host.
-const imageBaseUrl = "https://i.9hentai.so/images"
-const coverUrl = (id: number) => `${imageBaseUrl}/${id}/cover.jpg`
-
-interface BookDto { id: number; total_page: number; title: string }
+interface BookDto { id: number; total_page: number; title: string; image_server: string }
 interface Tag { id: number; name: string; type?: number }
 
 async function post<T>(path: string, body: unknown): Promise<T> {
@@ -17,7 +13,7 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   return JSON.parse(response.body) as T
 }
 
-const toManga = (book: BookDto): Manga => ({ url: `/g/${book.id}`, title: book.title, thumbnailUrl: coverUrl(book.id) })
+const toManga = (book: BookDto): Manga => ({ url: `/g/${book.id}`, title: book.title, thumbnailUrl: `${book.image_server}1.jpg` })
 const fetchBook = async (id: number) => (await post<{ results: BookDto }>("/api/getBookByID", { id })).results
 
 async function search(page: number, text = "", sort = 0, range = [0, 2000], included: Tag[] = [], excluded: Tag[] = []): Promise<MangasPage> {
@@ -36,7 +32,7 @@ async function tags(names: string, type: number): Promise<Tag[]> {
 
 const source: Source = {
   info: {
-    id: "7689490563697355048", name: "NineHentai", lang: "en", version: "1.0.2", baseUrl, supportsLatest: true, nsfw: true,
+    id: "7689490563697355048", name: "NineHentai", lang: "en", version: "1.0.3", baseUrl, supportsLatest: true, nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ninehentai/res/mipmap-xhdpi/ic_launcher.png",
   },
 
@@ -73,7 +69,6 @@ const source: Source = {
     const info = document.selectFirst("div#bigcontainer")
     if (!info) return {}
     const field = (selector: string) => { const list = info.select(selector); return list.length ? list.map((e) => e.text()).join(", ") : undefined }
-    const id = Number(manga.url.split("/g/")[1]?.split("/")[0])
     const description = [
       ["Alternative Title", field("h2")], ["Pages", field("div#info > div:contains(pages)")],
       ["Parody", field("div.field-name:contains(Parody:) a.tag")], ["Category", field("div.field-name:contains(Category:) a.tag")],
@@ -81,7 +76,7 @@ const source: Source = {
     ].flatMap(([label, value]) => (value ? [`${label}: ${value}`] : [])).join("\n\n")
     return {
       title: info.select("h1").map((h) => h.text()).join(" "),
-      thumbnailUrl: Number.isInteger(id) ? coverUrl(id) : undefined,
+      thumbnailUrl: document.selectFirst("meta[property=og:image]")?.attr("content")?.replace("/cover.jpg", "/1.jpg") || undefined,
       status: "completed",
       artist: field("div.field-name:contains(Artist:) a.tag"),
       author: field("div.field-name:contains(Group:) a.tag") ?? "Unknown circle",
@@ -98,10 +93,8 @@ const source: Source = {
 
   async getPageList(chapter) {
     const id = Number(chapter.url.split("/g/")[1]?.split("/")[0])
-    let total = (await fetchBook(id)).total_page
-    // The last page is sometimes counted but missing.
-    if ((await Honya.request(`${imageBaseUrl}/${id}/preview/${total}t.jpg`)).status === 404) total--
-    return Array.from({ length: total }, (_, i) => ({ url: `${imageBaseUrl}/${id}/${i + 1}.jpg` }))
+    const book = await fetchBook(id)
+    return Array.from({ length: book.total_page }, (_, i) => ({ url: `${book.image_server}${i + 1}.jpg` }))
   },
 
   getFilterList(): Filter[] {

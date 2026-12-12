@@ -83,9 +83,9 @@ async function chapterPage(path: string, page: number): Promise<{ items: Chapter
 
 const source: Source = {
   info: {
-    id: "1903782575226230108", name: "ManhuaTop", lang: "en", version: "1.2.1", baseUrl, supportsLatest: true, nsfw: true,
+    id: "1903782575226230108", name: "ManhuaTop", lang: "en", version: "1.2.2", baseUrl, supportsLatest: true, nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuatop/res/mipmap-xhdpi/ic_launcher.png",
-    rateLimits: [{ host: "manhuatop.org", permits: 2, periodMs: 1000 }],
+    rateLimits: [{ host: "manhuatop.org", permits: 4, periodMs: 1000 }],
   },
 
   getPopularManga(page) {

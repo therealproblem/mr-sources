@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1669762383546832433",
     name: "Zenith Scans",
     lang: "tr",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://zenithscans.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/zenithscans/res/mipmap-xhdpi/ic_launcher.png",
   },

@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "834994810873638550",
     name: "SingManga",
     lang: "th",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://www.sing-manga.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/singmanga/res/mipmap-xhdpi/ic_launcher.png",
   },

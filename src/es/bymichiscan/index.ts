@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "4436777272781358384",
     name: "Bymichi Scan",
     lang: "es",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://bymichiby.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/bymichiscan/res/mipmap-xhdpi/ic_launcher.png",

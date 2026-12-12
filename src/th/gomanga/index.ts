@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "748167751985747523",
     name: "Go Manga",
     lang: "th",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://www.go-manga.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/gomanga/res/mipmap-xhdpi/ic_launcher.png",

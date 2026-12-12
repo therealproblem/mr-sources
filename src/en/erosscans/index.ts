@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1124131000360667434",
     name: "Scythe Scans",
     lang: "en",
-    version: "1.0.10",
+    version: "1.1.10",
     baseUrl: "https://scythescans.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/erosscans/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "scythescans.com", permits: 3, periodMs: 1000 }],

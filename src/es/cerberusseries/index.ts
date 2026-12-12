@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1814471239661920836",
     name: "Cerberus Series",
     lang: "es",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://legionscans.com/wp",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/cerberusseries/res/mipmap-xhdpi/ic_launcher.png",
   },

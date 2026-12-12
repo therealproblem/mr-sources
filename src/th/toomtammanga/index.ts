@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "5640783863041818405",
     name: "ToomTam-Manga",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://toomtam-manga.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/toomtammanga/res/mipmap-xhdpi/ic_launcher.png",

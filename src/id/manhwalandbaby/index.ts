@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "124510956969746592",
     name: "ManhwaLand.baby (unoriginal)",
     lang: "id",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://www.manhwaland.baby",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/manhwalandbaby/res/mipmap-xhdpi/ic_launcher.png",

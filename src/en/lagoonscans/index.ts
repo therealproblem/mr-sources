@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "7925933833035450162",
     name: "Lagoon Scans",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://lagoonscans.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lagoonscans/res/mipmap-xhdpi/ic_launcher.png",
   },

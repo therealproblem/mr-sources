@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "4787423248001527550",
     name: "Arcura Fansub",
     lang: "tr",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://arcurafansub.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/arcurafansub/res/mipmap-xhdpi/ic_launcher.png",

@@ -58,6 +58,18 @@ function images(post: PostDto): FileDto[] {
     !!f?.path && /\.(png|jpe?g|gif|webp)$/i.test(f.path) && !seen.has(f.path) && !!seen.add(f.path))
 }
 
+/** Images in a post's text: site paths, which the main host redirects to its file server. */
+function textImagePaths(post: PostDto): string[] {
+  if (!post.content) return []
+  return Honya.parseHTML(post.content).select("img[src^=/]").map((img) => img.attr("src"))
+}
+
+/** Listings carry only the first 50 characters of the text; Patreon wraps its images in data-image-container. */
+function hasContent(post: PostDto): boolean {
+  if (images(post).length) return true
+  return post.content != null ? textImagePaths(post).length > 0 : /<img|data-image-container/.test(post.substring ?? "")
+}
+
 /** The date the "Preferred Post Date" setting picks: published by default. */
 function postDate(post: PostDto): number | undefined {
   const pref = Honya.prefs.get("POST_DATE_PREF")
@@ -207,7 +219,7 @@ export function kemono(info: SourceInfo, types: string[]): Source {
   }
 
   async function searchPosts(page: number, query: string, listedType: (service: string) => boolean, favoritesOnly: boolean | undefined): Promise<MangasPage> {
-    const listed = (post: PostDto) => listedType(post.service) && images(post).length > 0
+    const listed = (post: PostDto) => listedType(post.service) && hasContent(post)
     if (favoritesOnly === true) {
       const lower = query.toLowerCase()
       const matches = (await favorites<PostDto>("post"))
@@ -276,13 +288,13 @@ export function kemono(info: SourceInfo, types: string[]): Source {
     async getChapterList(manga) {
       if (manga.url.includes("/post/")) {
         const post = await fetchPost(manga.url)
-        return images(post).length ? [{ ...toChapter(post), name: "Post", chapterNumber: 1 }] : []
+        return hasContent(post) ? [{ ...toChapter(post), name: "Post", chapterNumber: 1 }] : []
       }
       const maxPosts = Math.min(Number(Honya.prefs.get("POST_PAGES") ?? "1") || 1, 75) * postsPerPage
       const chapters: Chapter[] = []
       for (let offset = 0; offset < maxPosts; offset += postsPerPage) {
         const posts = JSON.parse(await getWithRetry(`${api}${manga.url}/posts?o=${offset}`)) as PostDto[]
-        for (const post of posts) if (images(post).length) chapters.push(toChapter(post))
+        for (const post of posts) if (hasContent(post)) chapters.push(toChapter(post))
         if (posts.length !== postsPerPage) break
       }
       // Unique numbers, so posts aren't merged as duplicate chapters.
@@ -303,7 +315,11 @@ export function kemono(info: SourceInfo, types: string[]): Source {
         const probe = await Honya.request({ url: probeUrl, method: "HEAD", timeoutMs: 8000 }).catch(() => undefined)
         if (!probe || probe.status >= 400) fileServersUnreachable = true
       }
-      return files.map((file) => ({ url: (!lowRes && !fileServersUnreachable && full(file)) || thumbnail(file) }))
+      // Post text comes before files on the site; its images may have no thumbnail.
+      return [
+        ...textImagePaths(post).map((path) => ({ url: `${baseUrl}/data${path}` })),
+        ...files.map((file) => ({ url: (!lowRes && !fileServersUnreachable && full(file)) || thumbnail(file) })),
+      ]
     },
 
     getFilterList(): Filter[] {

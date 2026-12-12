@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "2783611133798677654",
     name: "Nirvana Manga",
     lang: "tr",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://nirvanamanga.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/nirvanamanga/res/mipmap-xhdpi/ic_launcher.png",
   },

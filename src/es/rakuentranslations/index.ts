@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1527666187989988991",
     name: "Rakuen Translations",
     lang: "es",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://rakuentranslations.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/rakuentranslations/res/mipmap-xhdpi/ic_launcher.png",
   },

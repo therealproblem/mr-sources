@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "1428377199095994277",
     name: "Hentai Desi",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://hentaidesi.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hentaidesi/res/mipmap-xhdpi/ic_launcher.png",

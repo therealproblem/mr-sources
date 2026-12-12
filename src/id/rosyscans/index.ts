@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9147884000487951300",
     name: "Rosyscans",
     lang: "id",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://rosyscans.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/rosyscans/res/mipmap-xhdpi/ic_launcher.png",

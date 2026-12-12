@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9132357937461154424",
     name: "GodhMan",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://www.godhman.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/godhman/res/mipmap-xhdpi/ic_launcher.png",

@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "876756264275379458",
     name: "Shijie Scans",
     lang: "tr",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://shijiescans.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/shijiescans/res/mipmap-xhdpi/ic_launcher.png",
   },

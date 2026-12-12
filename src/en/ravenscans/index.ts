@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "5160001879976399540",
     name: "Raven Scans",
     lang: "en",
-    version: "1.0.5",
+    version: "1.1.5",
     baseUrl: "https://ravenscans.org",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ravenscans/res/mipmap-xhdpi/ic_launcher.png",

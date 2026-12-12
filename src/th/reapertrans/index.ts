@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9050053825457509475",
     name: "ReaperTrans",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://reapertrans.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/reapertrans/res/mipmap-xhdpi/ic_launcher.png",

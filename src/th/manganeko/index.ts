@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "5623426415743614214",
     name: "Manga-Neko",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://manga-neko.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/manganeko/res/mipmap-xhdpi/ic_launcher.png",

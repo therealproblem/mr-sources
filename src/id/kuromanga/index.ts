@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3545985978448263801",
     name: "Kuro Manga",
     lang: "id",
-    version: "1.0.2",
+    version: "1.1.2",
     baseUrl: "https://kuromanga.id",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/kuromanga/res/mipmap-xhdpi/ic_launcher.png",
   },

@@ -42,6 +42,8 @@ export interface ZeistMangaOptions {
   hasGenreFilter?: boolean
   /** Kotlin's `dateFormat` for chapter dates; ISO dates work regardless. */
   chapterDateFormat?: { pattern: string; locale?: string }
+  /** Where the title page names its chapter feed, used in place of the title when no feed script is found. */
+  chapterFeedLabel?: { selector: string; attribute: string }
 }
 
 interface Entry {
@@ -158,7 +160,9 @@ export function zeistmanga(o: ZeistMangaOptions): Source {
   const isValid = (memo: FeedUrl | undefined): memo is FeedUrl =>
     !!memo?.url && memo.old === useOldChapterFeed && memo.new === useNewChapterFeed && memo.category === chapterCategory
 
-  function chapterFeedUrl(document: HTMLNode, title: string): string {
+  function chapterFeedUrl(document: HTMLNode, mangaTitle: string): string {
+    const label = o.chapterFeedLabel
+    const title = (label && document.selectFirst(label.selector)?.attr(label.attribute)) || mangaTitle
     if (useNewChapterFeed) return newChapterFeedUrl(document)
     if (useOldChapterFeed) return oldChapterFeedUrl(document)
     let feed: string

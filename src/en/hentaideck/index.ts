@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "3060711657360263651",
     name: "HentaiDeck",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://hentaideck.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hentaideck/res/mipmap-xhdpi/ic_launcher.png",

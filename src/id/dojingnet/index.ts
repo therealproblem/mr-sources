@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8062443260299418342",
     name: "Dojing.net",
     lang: "id",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://dojing.net",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/dojingnet/res/mipmap-xhdpi/ic_launcher.png",

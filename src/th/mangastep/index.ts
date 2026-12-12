@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "4667424178290106010",
     name: "Mangastep",
     lang: "th",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://mangastep.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/mangastep/res/mipmap-xhdpi/ic_launcher.png",

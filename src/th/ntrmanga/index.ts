@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "2123874844305574539",
     name: "NTR-Manga",
     lang: "th",
-    version: "1.0.1",
+    version: "1.1.1",
     baseUrl: "https://www.ntr-manga.net",
     nsfw: true,
   },

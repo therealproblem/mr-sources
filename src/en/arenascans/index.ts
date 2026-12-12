@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "8861274191478178487",
     name: "Arena Scans",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://arenascan.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/arenascans/res/mipmap-xhdpi/ic_launcher.png",

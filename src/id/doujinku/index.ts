@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "4688509366795716377",
     name: "Doujinku",
     lang: "id",
-    version: "1.0.3",
+    version: "1.1.3",
     baseUrl: "https://doujinku.org",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/doujinku/res/mipmap-xhdpi/ic_launcher.png",

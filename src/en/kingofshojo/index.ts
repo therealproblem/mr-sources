@@ -11,7 +11,7 @@ export default mangathemesia({
     id: "9153097368891994905",
     name: "King of Shojo",
     lang: "en",
-    version: "1.0.0",
+    version: "1.1.0",
     baseUrl: "https://kingofshojo.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kingofshojo/res/mipmap-xhdpi/ic_launcher.png",

@@ -11,7 +11,7 @@ export default madara({
     id: "8173282214298911566",
     name: "MangaGG",
     lang: "en",
-    version: "1.5.4",
+    version: "1.6.4",
     baseUrl: "https://mangagg.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangagg/res/mipmap-xhdpi/ic_launcher.png",

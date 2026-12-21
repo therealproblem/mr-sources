@@ -11,7 +11,7 @@ export default madara({
     id: "6750082404202711318",
     name: "WebtoonXYZ",
     lang: "en",
-    version: "1.5.4",
+    version: "1.6.4",
     baseUrl: "https://www.webtoon.xyz",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/webtoonxyz/res/mipmap-xhdpi/ic_launcher.png",

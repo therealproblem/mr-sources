@@ -11,7 +11,7 @@ export default madara({
     id: "3875676731760385630",
     name: "Nivera Fansub",
     lang: "tr",
-    version: "1.5.5",
+    version: "1.6.5",
     baseUrl: "https://niverafansub.dev",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/niverafansub/res/mipmap-xhdpi/ic_launcher.png",

@@ -11,7 +11,7 @@ export default madara({
     id: "1281902081932329042",
     name: "Manga Livre.to",
     lang: "pt-BR",
-    version: "1.5.2",
+    version: "1.6.2",
     baseUrl: "https://mangalivre.to",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/mangalivreto/res/mipmap-xhdpi/ic_launcher.png",

@@ -3,8 +3,8 @@
 // Both of its kinds: Madara, which lists through admin-ajax.php's madara_load_more, and
 // MadaraNoAjax (`ajax: false`), which reads the archive pages. Options are named after the
 // Kotlin members a site overrides. Not here: related manga, the view counts sent back to the
-// site, and the answer to Imunify360's WebShield bot check (`answerWebShield`), which no site
-// showed in testing.
+// site, and the answers to bot checks: Imunify360's WebShield (`answerWebShield`), which no site
+// showed in testing, and Manhwa-raw's own (`answerReaderChecks`).
 
 import { attributeEndingWith } from "./attributes"
 import { aesCbcDecrypt, base64Decode, evpBytesToKey, formBody, hexDecode, javaDateParser, parseRelativeOrAbsolute, queryString, relativeUrl, send, utf8Decode, utf8Encode, type Chapter, type Filter, type HTMLNode, type HTTPRequest, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
@@ -114,8 +114,8 @@ interface MangaMemo {
 
 const statuses: [MangaStatus, string[]][] = [
   ["completed", ["completed", "completo", "completado", "concluído", "concluido", "finalizado", "achevé", "terminé", "hoàn thành", "مكتملة", "مكتمل", "已完结", "tamamlandı", "đã hoàn thành", "завершено", "tamamlanan", "complété", "completa"]],
-  ["ongoing", ["ongoing", "on going", "updating", "продолжается", "em lançamento", "em andamento", "en cours", "ativo", "lançando", "đang tiến hành", "còn nữa", "devam ediyor", "in corso", "in arrivo", "مستمرة", "مستمر", "en curso", "emision", "curso", "en marcha", "publicandose", "publicándose", "en emision", "连载中", "đang làm", "em postagem", "devam eden", "em progresso", "atualizações semanais", "виходить", "đang ra"]],
-  ["onHiatus", ["on hold", "hiatus", "pausado", "en espera", "durduruldu", "beklemede", "đang chờ", "متوقف", "en pause", "заморожено", "en attente", "tạm dừng", "em espera"]],
+  ["ongoing", ["ongoing", "on going", "updating", "продолжается", "em lançamento", "em andamento", "en cours", "ativo", "lançando", "đang tiến hành", "còn nữa", "devam ediyor", "in corso", "in arrivo", "مستمرة", "مستمر", "en curso", "emision", "curso", "en marcha", "publicandose", "publicándose", "en publicación", "en publicacion", "en emision", "en emisión", "连载中", "đang làm", "em postagem", "devam eden", "em progresso", "atualizações semanais", "виходить", "đang ra"]],
+  ["onHiatus", ["on hold", "hiatus", "pausado", "en espera", "en pausa", "durduruldu", "beklemede", "đang chờ", "متوقف", "en pause", "заморожено", "en attente", "tạm dừng", "em espera"]],
   ["cancelled", ["canceled", "cancelled", "cancelado", "iptal edildi", "đã hủy", "ملغي", "abandonné", "заброшено", "annulé", "cancelada"]],
 ]
 const toStatus = (text: string): MangaStatus => statuses.find(([, words]) => words.some((w) => text.toLowerCase().includes(w)))?.[0] ?? "unknown"
@@ -227,6 +227,7 @@ export function madara(options_: MadaraOptions): Source {
       || document.selectFirst("input.rating-post-id")?.attr("value")
       || document.selectFirst("a[data-post]")?.attr("data-post")
       || /[?&]p=(\d+)/.exec(document.selectFirst("link[rel=shortlink]")?.attr("href") ?? "")?.[1]
+      || document.selectFirst("#manga-reading-nav-head[data-id]")?.attr("data-id")
       || undefined
   }
 
@@ -427,7 +428,7 @@ export function madara(options_: MadaraOptions): Source {
     const paragraphs = descriptionElement?.select("p") ?? []
     // shortcut: paragraphs stay plain text (Kotlin keeps their bold/italic/links as Markdown); port toMarkdown if a site needs it.
     let description = paragraphs.length ? paragraphs.map((p) => p.text()).join("\n\n") : descriptionElement?.text()
-    const title = document.selectFirst(o.mangaDetailsSelectorTitle ?? "div.post-title h3, div.post-title h1, #manga-title > h1")?.ownText().replace(o.titleHasTypeSuffix ? /\s*>>\s*\S+$/ : /(?!)/, "") || undefined
+    const title = document.selectFirst(o.mangaDetailsSelectorTitle ?? "div.post-title h3, div.post-title h1, #manga-title > h1")?.ownText().replace(o.titleHasTypeSuffix ? /\s*>>(?:\s*\S+)?$/ : /(?!)/, "") || undefined
     const alternative = document.selectFirst(o.altNameSelector ?? ".post-content_item:contains(Alt) .summary-content")?.ownText().trim()
     if (alternative && alternative !== title && !isUpdating(alternative)) description = [description, `**Alternative Names:**\n- ${alternative}`].filter(Boolean).join("\n\n")
     const thumbnail = document.selectFirst(o.mangaDetailsSelectorThumbnail ?? "div.summary_image img")

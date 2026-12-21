@@ -11,7 +11,7 @@ export default madara({
     id: "5558728935088189480",
     name: "Coven Scan",
     lang: "pt-BR",
-    version: "1.5.3",
+    version: "1.6.3",
     baseUrl: "https://covendasbruxonas.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/covenscan/res/mipmap-xhdpi/ic_launcher.png",

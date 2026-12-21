@@ -11,7 +11,7 @@ export default madara({
     id: "1245067583654716116",
     name: "RichtoScan",
     lang: "es",
-    version: "1.5.5",
+    version: "1.6.5",
     baseUrl: "https://r1.richtoon.top",
     rateLimits: [{ host: "r1.richtoon.top", permits: 2, periodMs: 1000 }],
   },

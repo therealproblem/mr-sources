@@ -23,7 +23,7 @@ const source = madara({
     id: "8547397037512613554",
     name: "AllPornComic",
     lang: "en",
-    version: "1.5.5",
+    version: "1.6.5",
     baseUrl,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/allporncomic/res/mipmap-xhdpi/ic_launcher.png",

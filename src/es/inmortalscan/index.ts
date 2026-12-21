@@ -11,7 +11,7 @@ export default madara({
     id: "8879875375160764811",
     name: "Inmortal Scan",
     lang: "es",
-    version: "1.5.5",
+    version: "1.6.5",
     baseUrl: "https://scan-inmortal.com",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/inmortalscan/res/mipmap-xhdpi/ic_launcher.png",
   },

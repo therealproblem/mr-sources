@@ -11,7 +11,7 @@ export default madara({
     id: "8778000927023046626",
     name: "Hot Cabaret Scan",
     lang: "pt-BR",
-    version: "1.5.1",
+    version: "1.6.1",
     baseUrl: "https://hotcabaretscan.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/hotcabaretscan/res/mipmap-xhdpi/ic_launcher.png",

@@ -11,7 +11,7 @@ export default madara({
     id: "2541069900188080676",
     name: "Pink Sea Unicorn",
     lang: "pt-BR",
-    version: "1.5.2",
+    version: "1.6.2",
     baseUrl: "https://psunicorn.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/pinkseaunicorn/res/mipmap-xhdpi/ic_launcher.png",

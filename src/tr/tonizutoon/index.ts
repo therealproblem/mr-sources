@@ -11,7 +11,7 @@ export default madara({
     id: "5222101826721428426",
     name: "TonizuToon",
     lang: "tr",
-    version: "1.5.3",
+    version: "1.6.3",
     baseUrl: "https://tonizu.top",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/tonizutoon/res/mipmap-xhdpi/ic_launcher.png",

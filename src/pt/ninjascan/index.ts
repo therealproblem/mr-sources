@@ -11,7 +11,7 @@ export default madara({
     id: "4392067503694697213",
     name: "Ninja Scan",
     lang: "pt-BR",
-    version: "1.5.3",
+    version: "1.6.3",
     baseUrl: "https://ninjacomics.xyz",
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/ninjascan/res/mipmap-xhdpi/ic_launcher.png",
     rateLimits: [{ host: "ninjacomics.xyz", permits: 2, periodMs: 1000 }],

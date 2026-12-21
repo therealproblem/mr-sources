@@ -6,6 +6,8 @@ import WebKit
 /// that isn't a challenge), and copy WebKit's cookies to URLSession.
 actor CloudflareCoordinator {
     static let shared = CloudflareCoordinator()
+    /// JSRuntime sets it for background downloads; the tester always solves.
+    @TaskLocal static var startsChecks = true
 
     func solve(_ url: URL, for sourceName: String?) async throws {
         try await Task { @MainActor in try await Self.silentSolve(url) }.value

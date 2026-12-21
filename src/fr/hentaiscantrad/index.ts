@@ -15,7 +15,7 @@ export default madara({
     id: "6747208512135394944",
     name: "Hentai-Scantrad",
     lang: "fr",
-    version: "1.5.3",
+    version: "1.6.3",
     baseUrl,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/fr/hentaiscantrad/res/mipmap-xhdpi/ic_launcher.png",

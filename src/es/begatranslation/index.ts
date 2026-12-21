@@ -11,7 +11,7 @@ export default madara({
     id: "6757330205319558057",
     name: "Bega Translation",
     lang: "es",
-    version: "1.5.3",
+    version: "1.6.3",
     baseUrl: "https://begatranslation.com",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/begatranslation/res/mipmap-xhdpi/ic_launcher.png",

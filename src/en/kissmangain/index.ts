@@ -11,7 +11,7 @@ export default madara({
     id: "3112384885023225761",
     name: "Kissmanga.in",
     lang: "en",
-    version: "1.5.4",
+    version: "1.6.4",
     baseUrl: "https://kissmanga.in",
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kissmangain/res/mipmap-xhdpi/ic_launcher.png",

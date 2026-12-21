@@ -2,7 +2,7 @@
 // https://github.com/keiyoushi/extensions-source/tree/main/lib-multisrc/iken
 // Not here: the genre filter (fetched from the site) and the view-count analytics calls.
 
-import { fetchJSON, queryString, type Chapter, type Filter, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
+import { fetchHTML, fetchJSON, queryString, type Chapter, type Filter, type Manga, type MangaStatus, type MangasPage, type Source, type SourceInfo } from "../sdk"
 
 interface PostDto {
   id: number
@@ -72,6 +72,8 @@ export function iken(info: SourceInfo, options: {
   sortPagesByFilename?: boolean
   /** Hide novels that api/query lists under a comic series type, by the novel IDs api/posts gives. */
   hideNovelsListedAsComics?: boolean
+  /** The page images in the site's reader, for sites whose API won't give them to guests (Kotlin's `chapterPagesFromHtml`). */
+  chapterPagesSelector?: string
 } = {}): Source {
   const api = options.apiUrl ?? info.baseUrl.replace("https://", "https://api.")
   const showLocked = () => Honya.prefs.get("pref_show_locked_chapters") === true
@@ -158,6 +160,11 @@ export function iken(info: SourceInfo, options: {
     async getPageList(chapter) {
       const id = chapter.url.split("#")[1]
       if (!id) throw new Error("Refresh the chapter list.")
+      if (options.chapterPagesSelector) {
+        const pages = (await fetchHTML(`${info.baseUrl}${chapter.url.split("#")[0]}`)).select(options.chapterPagesSelector).map((img) => ({ url: img.absUrl("src") }))
+        if (pages.length === 0) throw new Error("No pages. The chapter may be locked on the site.")
+        return pages
+      }
       const { chapter: data } = await fetchJSON<{ chapter: { images: { url: string; order?: number | null }[]; isPermanentlyLocked?: boolean; isLockedByCoins?: boolean; isShortLinkLocked?: boolean } }>(`${api}/api/chapter?chapterId=${id}`)
       if (data.isShortLinkLocked) throw new Error("Chapter locked (short link)")
       if (data.isLockedByCoins) throw new Error("Chapter locked (coins required)")

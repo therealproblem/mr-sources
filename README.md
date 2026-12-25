@@ -50,7 +50,7 @@ Like Mihon's `SourceFactory`, an extension can default-export an **array** of so
 
 ### Themes
 
-Sites built on the same engine share a theme in [`themes/`](themes), as Keiyoushi's `lib-multisrc` does: `comiciviewer`, `galleryadults`, `iken`, `kemono`, `madara`, `mangabox`, `mangathemesia`, `masonry`, `yiimadara` and `zeistmanga`. A site is then a few lines of options, named after the Kotlin members a Keiyoushi site overrides; see `src/all/imhentai` or `src/all/manhwa18cc`.
+Sites built on the same engine share a theme in [`themes/`](themes), as Keiyoushi's `lib-multisrc` does: `comiciviewer`, `galleryadults`, `iken`, `kemono`, `madara`, `mangabox`, `mangathemesia`, `masonry`, `webkomik`, `yiimadara` and `zeistmanga`. A site is then a few lines of options, named after the Kotlin members a Keiyoushi site overrides; see `src/all/imhentai` or `src/all/manhwa18cc`.
 
 Most sites on Madara, MangaThemesia, ZeistManga and ComiciViewer are generated rather than ported. [`scripts/generate-themes.mjs`](scripts/generate-themes.mjs) reads a checkout of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source) and writes `src/<lang>/<name>/index.ts` for each site on one of those themes whose Kotlin only sets what the theme takes (selectors, its chapter mode, a date format, a rate limit), with Mihon's ID, name and NSFW rating from its `build.gradle.kts`:
 

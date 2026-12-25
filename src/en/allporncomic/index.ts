@@ -1,4 +1,4 @@
-// Ported from the Keiyoushi "AllPornComic" extension (madara theme, v1.5.5):
+// Ported from the Keiyoushi "AllPornComic" extension (madara theme, versionCode 6):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/en/allporncomic
 // Licensed under the Apache License, Version 2.0.
 // Its search (sort, and the genre through the site's Ajax Search Pro form) and its genre list,
@@ -23,7 +23,7 @@ const source = madara({
     id: "8547397037512613554",
     name: "AllPornComic",
     lang: "en",
-    version: "1.6.5",
+    version: "1.6.6",
     baseUrl,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/allporncomic/res/mipmap-xhdpi/ic_launcher.png",
@@ -33,10 +33,12 @@ const source = madara({
   supportsPostId: false,
   archiveSelector: "div.page-item-detail, .mdr-sr-card",
   archiveUrlSelector: ".mdr-cg-title a, .mdr-sr-title a",
+  mangaDetailsSelectorTitle: ".mdr-ci-title",
   mangaDetailsSelectorThumbnail: ".mdr-ci-cover img",
   mangaDetailsSelectorStatus: ".mdr-ci-pill[class*=status-]",
   mangaDetailsSelectorGenre: ".mdr-ci-details dt:contains(Genre) + dd a",
   mangaDetailsSelectorArtist: ".mdr-ci-details dt:contains(Artist) + dd a",
+  seriesTypeSelector: ".mdr-ci-pill:not([class*=status-])",
   chapterNameSelector: ".mdr-ct-name",
   async getSearchMangaList(page, query, filters, theme) {
     const sortFilter = filters.find((f) => f.id === "sort")

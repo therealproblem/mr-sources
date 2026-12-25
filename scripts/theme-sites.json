@@ -116,6 +116,13 @@
         }
       }
     },
+    "ar/mangaspark": {
+      "replaces": {
+        "configureClient": "aa2723bce8"
+      },
+      "options": {},
+      "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
+    },
     "en/kissmangain": {
       "replaces": {
         "imageFromElement": "8e0552a467"
@@ -167,19 +174,6 @@
         }
       },
       "note": "acceptHeaderInterceptor: these headers on image requests"
-    },
-    "id/manhwadesu": {
-      "replaces": {
-        "imgAttr": "d1bd8305ba"
-      },
-      "options": {
-        "imageAttributes": [
-          "*original-src",
-          "data-lazy-src",
-          "data-src",
-          "src"
-        ]
-      }
     },
     "id/ngomik": {
       "replaces": {
@@ -243,6 +237,13 @@
         ]
       }
     },
+    "th/mangalc": {
+      "replaces": {
+        "configureClient": "9816974940"
+      },
+      "options": {},
+      "note": "gets around the site sending Thai visitors to ComicGo; left out on purpose"
+    },
     "th/one668manga": {
       "replaces": {
         "configureHeaders": "24d19541d5"
@@ -287,13 +288,6 @@
           "/giris-uyari/"
         ]
       }
-    },
-    "ar/mangaspark": {
-      "replaces": {
-        "configureClient": "aa2723bce8"
-      },
-      "options": {},
-      "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
     }
   }
 }

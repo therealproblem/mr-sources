@@ -18,6 +18,5 @@ export default mangathemesia({
     rateLimits: [{ host: "tsundoku.com.br", permits: 1, periodMs: 2000 }],
   },
   datePattern: "dd/MM/yyyy",
-  altNamePrefix: "Nome alternativo: ",
   searchMangaSelector: ".utao .uta .imgu, .listupd .bs .bsx:not(:has(span.novelabel)), .listo .bs .bsx:not(:has(span.novelabel))",
 })

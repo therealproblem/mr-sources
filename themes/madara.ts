@@ -80,6 +80,8 @@ export interface MadaraOptions {
 
   // MadaraNoAjax
   nextPageSelector?: string
+  /** For sites whose load-more button stays on the last page: compare page * posts_per_page to the archive total. */
+  hasNextPageByTotal?: boolean
   orderQueryParameter?: string
   searchQueryParameter?: string
   popularOrder?: string
@@ -355,25 +357,36 @@ export function madara(options_: MadaraOptions): Source {
 
   // MadaraNoAjax: the archive pages, and the site's search.
 
+  function hasNextPage(document: HTMLNode, page: number): boolean {
+    if (o.hasNextPageByTotal) {
+      const totalText = document.selectFirst(".c-blog__heading .h4")?.text() ?? ""
+      const totalMatch = /\d[\d,.]*/.exec(totalText)?.[0]?.replace(/\D/g, "")
+      const perPageScript = document.selectFirst("script:containsData(posts_per_page)")?.data() ?? ""
+      const perPageMatch = /"posts_per_page":(\d+)/.exec(perPageScript)?.[1]
+      const total = totalMatch ? Number(totalMatch) : NaN
+      const perPage = perPageMatch ? Number(perPageMatch) : NaN
+      return Number.isFinite(total) && Number.isFinite(perPage) && page * perPage < total
+    }
+    return document.selectFirst(nextPageSelector) != null
+  }
+
   async function archivePage(page: number, order: string, path = `/${subString}/`, query = ""): Promise<MangasPage> {
     const params: [string, string][] = []
     if (order) params.push([orderParameter, order])
     if (query) params.push([searchParameter, query])
-    return archiveList(archiveUrl(path, page, params))
+    return archiveList(archiveUrl(path, page, params), page)
   }
 
-  async function archiveList(url: string): Promise<MangasPage> {
+  async function archiveList(url: string, page = 1): Promise<MangasPage> {
     const { document } = await get(url)
-    return { mangas: parseArchive(document), hasNextPage: document.selectFirst(nextPageSelector) != null }
+    return { mangas: parseArchive(document), hasNextPage: hasNextPage(document, page) }
   }
 
   async function htmlSearch(page: number, query: string): Promise<MangasPage> {
-    // With post IDs, the search's later pages can't be told apart from the RSS feed's.
-    if (page > 1 && supportsPostId) return { mangas: [], hasNextPage: false }
     const { document } = await get(searchUrl(page, [[searchParameter, query], ["post_type", "wp-manga"]]))
-    const hasNextPage = !supportsPostId && document.selectFirst(nextPageSelector) != null
+    const next = hasNextPage(document, page)
     const archived = parseArchive(document)
-    if (archived.length) return { mangas: archived, hasNextPage }
+    if (archived.length) return { mangas: archived, hasNextPage: next }
 
     const cards = document.select(o.searchCardSelector ?? ".c-tabs-item__content").flatMap((element) => {
       const link = element.selectFirst(archiveUrlSelector)
@@ -384,7 +397,7 @@ export function madara(options_: MadaraOptions): Source {
       return [{ title, path: pathOf(href), thumbnailUrl: img ? cover(img) : undefined }]
     })
     const card = (c: typeof cards[number], id: string): Manga => ({ url: id, title: c.title, thumbnailUrl: c.thumbnailUrl, sourceData: JSON.stringify({ path: c.path } satisfies MangaMemo) })
-    if (!supportsPostId) return { mangas: cards.map((c) => card(c, c.path)), hasNextPage }
+    if (!supportsPostId) return { mangas: cards.map((c) => card(c, c.path)), hasNextPage: next }
 
     const ids = await rssIds(query, cards.map((c) => c.path))
     const mangas: Manga[] = []
@@ -392,7 +405,7 @@ export function madara(options_: MadaraOptions): Source {
       const id = ids.get(c.path) ?? await resolvePostId(absolute(c.path))
       if (id) mangas.push(card(c, id))
     }
-    return { mangas, hasNextPage: false }
+    return { mangas, hasNextPage: next }
   }
 
   /** Post IDs for search results, from the search's RSS feed: path → ID. */

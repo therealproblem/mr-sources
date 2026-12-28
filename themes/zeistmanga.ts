@@ -66,6 +66,16 @@ interface FeedUrl { url: string; old: boolean; new: boolean; category: string }
 
 const maxMangaResults = 20
 const maxChapterResults = 150
+const bloggerImageRegex = /^https?:\/\/[^/]+\.(?:blogspot|googleusercontent)\.com\//
+const noSizeRegex = /\/img\/a\/[^/=]+$/
+const sizeRegex = /(?<=[/=])[swh]\d+(?:-[a-z]+\d*)*(?=\/[^/]*$|$)/
+
+/** Blogger serves an image at the size its address names (or 1600 px when none is set); request s0 for original. */
+function toOriginalSize(url: string): string {
+  if (!bloggerImageRegex.test(url)) return url
+  if (noSizeRegex.test(url)) return `${url}=s0`
+  return url.replace(sizeRegex, "s0")
+}
 
 const statusWords: [MangaStatus, string[]][] = [
   ["ongoing", ["ongoing", "en curso", "en emisión", "em lançamento", "activo", "ativo", "lançando", "مستمر", "مستمرة"]],
@@ -297,7 +307,7 @@ export function zeistmanga(o: ZeistMangaOptions): Source {
 
     async getPageList(chapter) {
       const { document } = await fetchPage(baseUrl + chapter.url)
-      return document.select(s.pages).flatMap((e) => e.select("img[src]")).map((img) => ({ url: img.absUrl("src") }))
+      return document.select(s.pages).flatMap((e) => e.select("img[src]")).map((img) => ({ url: toOriginalSize(img.absUrl("src")) }))
     },
 
     getFilterList(): Filter[] {

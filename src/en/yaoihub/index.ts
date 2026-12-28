@@ -1,11 +1,11 @@
-// Ported from the Keiyoushi "Yaoihub" extension (v1.6.67):
+// Ported from the Keiyoushi "Yaoihub" extension (e74f456a02565dfeca03652774cd59a61d97b4cf):
 // https://github.com/keiyoushi/extensions-source/tree/main/src/en/yaoihub
 // Licensed under the Apache License, Version 2.0.
 // Not ported: opening a pasted site URL (getMangaByUrl), and the rate limit's exemption for /uploads/ images.
 
-import { absoluteUrl, extractNextJs, fetchHTML, parseDate, queryParam, queryString, type Chapter, type HTMLNode, type Manga, type MangaStatus, type MangasPage, type Source } from "../../../sdk"
+import { extractNextJs, fetchHTML, parseDate, queryParam, queryString, type Chapter, type HTMLNode, type Manga, type MangaStatus, type MangasPage, type Source } from "../../../sdk"
 
-const baseUrl = "https://yaoihub.io"
+const baseUrl = "https://yaoihub.me"
 
 interface SeriesDto { name: string; alternateName?: string[]; description?: string | null; image?: string | null; genre?: string[] }
 interface ChapterDto { number: number; slug: string; title?: string | null; publishedAt: string }
@@ -28,12 +28,12 @@ const chapterPath = (chapter: Chapter) => chapter.url.replace(/^\/+|\/+$/g, "").
 async function mangasPage(url: string, page: number): Promise<MangasPage> {
   const document = await fetchHTML(url)
   const mangas = document.select("a[href^=/read/]:has(h3)").map((card): Manga => {
-    // Covers go through Next.js's resizer; its `url` parameter is the original file.
-    const original = queryParam(card.selectFirst("img")?.absUrl("src") ?? "", "url")
+    // Covers go through a resizer, "/img/<width>/", over the originals in "/uploads/".
+    const src = card.selectFirst("img")?.absUrl("src")
     return {
       url: card.attr("href").split("/read/")[1],
       title: card.selectFirst("h3")!.text(),
-      thumbnailUrl: original ? absoluteUrl(original, baseUrl) : undefined,
+      thumbnailUrl: src ? src.replace(/\/img\/\d+\//, "/uploads/") : undefined,
     }
   })
   const hasNextPage = document.select("a[href*=page=]").some((a) => queryParam(a.absUrl("href"), "page") === String(page + 1))
@@ -63,12 +63,12 @@ const source: Source = {
     id: "6718273076571980404",
     name: "Yaoihub",
     lang: "en",
-    version: "2.0.0",
+    version: "2.0.1",
     baseUrl,
     supportsLatest: true,
     nsfw: true,
     icon: "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/yaoihub/res/mipmap-xhdpi/ic_launcher.png",
-    rateLimits: [{ host: "yaoihub.io", permits: 1, periodMs: 2000 }],
+    rateLimits: [{ host: "yaoihub.me", permits: 1, periodMs: 2000 }],
   },
 
   getPopularManga: (page) => browse("popular", page),

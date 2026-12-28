@@ -1,6 +1,6 @@
 // What the app provides to extensions: the `Honya` global and `console`. Extensions run in
 // JavaScriptCore, not a browser or Node, so there's no fetch, DOM, URL, setTimeout or atob.
-// The app's side is `Core/Extensions/JSRuntime.swift`; host API version 4.
+// The app's side is `Core/Extensions/JSRuntime.swift`; host API version 5.
 
 import type { HTMLNode, HTTPRequest, HTTPResponse, PrefValue } from "./types"
 
@@ -25,6 +25,13 @@ declare global {
      * key's value as soon as the page sets it; otherwise after `timeoutMs` (default 15 s, max 60 s).
      */
     loadInWebView(url: string, options?: { waitForLocalStorage?: string; timeoutMs?: number }): Promise<string | null>
+    /**
+     * Loads `html` in a hidden web view with `url` as its origin and resolves with what the
+     * page passes to `window.HonyaBridge.postMessage(value)` (or rejects on
+     * `window.HonyaBridge.reject(error)`). Only for the source's own site, as with
+     * `localStorage`. Host API 5.
+     */
+    runInWebView(url: string, html: string, options?: { timeoutMs?: number }): Promise<string | null>
     /** Waits `milliseconds` (at most a minute); scripts have no setTimeout. */
     sleep(milliseconds: number): Promise<void>
     /** Parses HTML natively. Relative links resolve against `baseUrl` (default `info.baseUrl`). */

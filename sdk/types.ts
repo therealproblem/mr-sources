@@ -147,6 +147,8 @@ export interface HTTPRequest {
   method?: string
   headers?: Record<string, string>
   body?: string
+  /** `"base64"` returns the raw response bytes base64-encoded (host API 5). Defaults to `"text"`. */
+  responseType?: "text" | "base64"
   /** Give up after this long (default 60 s). */
   timeoutMs?: number
 }

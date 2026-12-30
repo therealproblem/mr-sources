@@ -118,7 +118,14 @@
     },
     "ar/mangaspark": {
       "replaces": {
-        "configureClient": "aa2723bce8"
+        "configureClient": "b62a0b6c78"
+      },
+      "options": {},
+      "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
+    },
+    "en/gakamangas": {
+      "replaces": {
+        "configureClient": "b62a0b6c78"
       },
       "options": {},
       "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
@@ -182,6 +189,19 @@
       },
       "options": {},
       "note": "an old desktop Chrome User-Agent; the app sends its own"
+    },
+    "it/shinobiscans": {
+      "replaces": {
+        "chapterDateFormat": "80edb69872",
+        "configureClient": "b62a0b6c78"
+      },
+      "options": {
+        "chapterDateFormat": {
+          "pattern": "d MMMM yyyy",
+          "locale": "it"
+        }
+      },
+      "note": "answerWebShield only: the theme doesn't answer Imunify360's bot check"
     },
     "pt/apenasumafa": {
       "replaces": {

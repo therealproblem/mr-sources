@@ -168,6 +168,44 @@
         "fullSizeCovers": true
       }
     },
+    "es/capibaracomic": {
+      "replaces": {
+        "imageFromElement": "2ca0789f38",
+        "processThumbnail": "b339d1017f",
+        "parseDetails": "00599003d1",
+        "chapterFromElement": "ae43145b11",
+        "companion": "56f35511e0"
+      },
+      "options": {
+        "imageAttributes": [
+          "data-srcset",
+          "data-src"
+        ],
+        "fullSizeCovers": "details"
+      },
+      "note": "rating, views, release year, reading direction, volumes and chapter thumbnails have no field in the app"
+    },
+    "he/mangashelf": {
+      "replaces": {
+        "ongoingStatus": "738a844169",
+        "completedStatus": "a2a5dc9139",
+        "cancelledStatus": "bca942f1fc",
+        "processThumbnail": "22ffe80c17"
+      },
+      "options": {
+        "ongoingStatus": [
+          "פעיל"
+        ],
+        "completedStatus": [
+          "הושלם",
+          "חד פעמי"
+        ],
+        "cancelledStatus": [
+          "הופסק"
+        ],
+        "fullSizeCovers": true
+      }
+    },
     "id/komikdewasa": {
       "replaces": {
         "configureClient": "0588e366a0"
@@ -189,6 +227,18 @@
       },
       "options": {},
       "note": "an old desktop Chrome User-Agent; the app sends its own"
+    },
+    "it/beyondtheataraxia": {
+      "replaces": {
+        "processThumbnail": "22ffe80c17",
+        "chapterFromElement": "a69662a51d",
+        "parseChapterDate": "94973f4d08",
+        "companion": "8e4893b3a3"
+      },
+      "options": {
+        "fullSizeCovers": true
+      },
+      "note": "volumes have no field in the app; the SDK knows \"1 ora\" and \"1 giorno\""
     },
     "it/shinobiscans": {
       "replaces": {
@@ -307,6 +357,18 @@
         "loginUrlMarkers": [
           "/giris-uyari/"
         ]
+      }
+    },
+    "tr/turkcemanga": {
+      "replaces": {
+        "ongoingStatus": "ce35c054ef",
+        "processThumbnail": "22ffe80c17"
+      },
+      "options": {
+        "ongoingStatus": [
+          "Devam Etmekte"
+        ],
+        "fullSizeCovers": true
       }
     }
   }

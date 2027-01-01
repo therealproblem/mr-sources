@@ -42,6 +42,8 @@ export interface ZeistMangaOptions {
   hasGenreFilter?: boolean
   /** Kotlin's `dateFormat` for chapter dates; ISO dates work regardless. */
   chapterDateFormat?: { pattern: string; locale?: string }
+  /** Kotlin's `mangaDetailsParse` override: changes the details the theme read from the series page. */
+  details?: (document: HTMLNode, details: Partial<Manga>) => Partial<Manga>
   /** Where the title page names its chapter feed, used in place of the title when no feed script is found. */
   chapterFeedLabel?: { selector: string; attribute: string }
 }
@@ -288,7 +290,7 @@ export function zeistmanga(o: ZeistMangaOptions): Source {
 
     async getMangaDetails(manga) {
       const { document } = await fetchPage(baseUrl + manga.url)
-      const result = details(document)
+      const result = o.details ? o.details(document, details(document)) : details(document)
       // Where the chapters are listed, kept as Mihon's memo is.
       try {
         const url = chapterFeedUrl(document, manga.title)

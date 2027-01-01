@@ -49,10 +49,10 @@ export interface MadaraOptions {
   chapterDatesWithoutYear?: boolean
   pageListParseSelector?: string
   filterGenresSelector?: string
-  /** Attributes an image's address is read from, first found wins; "*src" matches any attribute ending in "src". */
+  /** Attributes an image's address is read from, first found wins; "*src" matches any attribute ending in "src", and a srcset gives its largest. */
   imageAttributes?: string[]
-  /** Drops WordPress size suffixes ("-175x238") from cover addresses. */
-  fullSizeCovers?: boolean
+  /** Drops WordPress size suffixes ("-175x238") from cover addresses; "details" leaves the ones in lists alone. */
+  fullSizeCovers?: boolean | "details"
   /** Kotlin's `supportsFilterFetching`: false skips loading the genre list for filters. */
   supportsFilterFetching?: boolean
   /** A page whose address contains one of these is a login or password page: asks the reader to log in. */
@@ -61,6 +61,11 @@ export interface MadaraOptions {
   chapterDateFormat?: { pattern: string; locale?: string }
   /** Instead of `chapterDateFormat`. */
   parseDate?: (text: string) => number | undefined
+  /** The site's own words for a status, besides the theme's. */
+  completedStatus?: string[]
+  ongoingStatus?: string[]
+  hiatusStatus?: string[]
+  cancelledStatus?: string[]
   /** Kotlin's `updatingRegex`: author, artist and alternative names that stand for none yet. */
   updatingRegex?: RegExp
   /** Kotlin's `Document.mangaId()`: a series page's post ID, for sites that keep it elsewhere. */
@@ -120,23 +125,27 @@ const statuses: [MangaStatus, string[]][] = [
   ["onHiatus", ["on hold", "hiatus", "pausado", "en espera", "en pausa", "durduruldu", "beklemede", "đang chờ", "متوقف", "en pause", "заморожено", "en attente", "tạm dừng", "em espera"]],
   ["cancelled", ["canceled", "cancelled", "cancelado", "iptal edildi", "đã hủy", "ملغي", "abandonné", "заброшено", "annulé", "cancelada"]],
 ]
-const toStatus = (text: string): MangaStatus => statuses.find(([, words]) => words.some((w) => text.toLowerCase().includes(w)))?.[0] ?? "unknown"
+const toStatus = (text: string, words = statuses): MangaStatus => words.find(([, list]) => list.some((w) => text.toLowerCase().includes(w.toLowerCase())))?.[0] ?? "unknown"
 
 const lazyAttributes = ["data-src", "data-lazy-src", "data-lzl-src", "data-cfsrc", "data-manga-src"]
+
+/** The address of the largest image in a srcset. */
+function largestInSrcset(srcset: string): string | undefined {
+  const candidates = srcset.split(",").map((c) => c.trim().split(/\s+/, 2)).filter((c) => /^https?:\/\/\S+$/.test(c[0]))
+  const sized = candidates.flatMap((c) => { const m = /^(\d+(?:\.\d+)?)[wx]$/.exec(c[1] ?? ""); return m ? [[c[0], Number(m[1])] as [string, number]] : [] })
+  return sized.sort((a, b) => b[1] - a[1])[0]?.[0] ?? candidates.map((c) => c[0]).sort().pop()
+}
 
 /** The image URL in the first of `attributes` set, or the largest in a srcset. Addresses are trimmed: absUrl fails on leading spaces. */
 export function imageFromElement(img: HTMLNode, attributes = lazyAttributes): string | undefined {
   for (const pattern of attributes) {
     const name = pattern.startsWith("*") ? attributeEndingWith(img, pattern.slice(1)) : pattern
     const value = name && img.hasAttr(name) ? img.attr(name).trim() : ""
+    if (value && name!.endsWith("srcset")) return largestInSrcset(value)
     if (value) return /^https?:\/\//.test(value) ? value : img.absUrl(name!) || undefined
   }
   if (attributes !== lazyAttributes) return img.absUrl("src") || undefined
-  if (img.hasAttr("srcset")) {
-    const candidates = img.attr("srcset").split(",").map((c) => c.trim().split(/\s+/, 2)).filter((c) => /^https?:\/\/\S+$/.test(c[0]))
-    const sized = candidates.flatMap((c) => { const m = /^(\d+(?:\.\d+)?)[wx]$/.exec(c[1] ?? ""); return m ? [[c[0], Number(m[1])] as [string, number]] : [] })
-    return sized.sort((a, b) => b[1] - a[1])[0]?.[0] ?? candidates.map((c) => c[0]).sort().pop()
-  }
+  if (img.hasAttr("srcset")) return largestInSrcset(img.attr("srcset"))
   return img.absUrl("src") || undefined
 }
 
@@ -181,10 +190,12 @@ export function madara(options_: MadaraOptions): Source {
   const parseDate = o.parseDate ?? ((text: string) => formatParser(text) ?? (/^en\b/.test(dateFormat.locale ?? "en") ? parseEnglishDate(text) : undefined))
   const imageAttributes = o.imageAttributes ?? lazyAttributes
   const image = (img: HTMLNode) => imageFromElement(img, imageAttributes)
-  const cover = (img: HTMLNode) => o.fullSizeCovers ? image(img)?.replace(/-\d+x\d+(?=\.\w+$)/, "") : image(img)
+  const cover = (img: HTMLNode, inList = false) => o.fullSizeCovers === true || (o.fullSizeCovers && !inList) ? image(img)?.replace(/-\d+x\d+(?=\.\w+$)/, "") : image(img)
   function checkLogin(url: string) {
     if (o.loginUrlMarkers?.some((marker) => url.includes(marker))) throw new Error("Log in to the site in the web view, then try again.")
   }
+  const siteStatuses: Partial<Record<MangaStatus, string[]>> = { completed: o.completedStatus, ongoing: o.ongoingStatus, onHiatus: o.hiatusStatus, cancelled: o.cancelledStatus }
+  const statusWords = statuses.map(([status, words]): [MangaStatus, string[]] => [status, [...words, ...siteStatuses[status] ?? []]])
   const updating = o.updatingRegex ?? /Updating|Atualizando/i
   const isUpdating = (text: string) => updating.test(text)
 
@@ -278,7 +289,7 @@ export function madara(options_: MadaraOptions): Source {
     return {
       url: supportsPostId && id ? id : path,
       title: (o.archiveTitleSelector ? element.selectFirst(o.archiveTitleSelector)?.text() : undefined) ?? link.text(),
-      thumbnailUrl: img ? cover(img) : undefined,
+      thumbnailUrl: img ? cover(img, true) : undefined,
       sourceData: JSON.stringify({ path } satisfies MangaMemo),
     }
   }
@@ -394,7 +405,7 @@ export function madara(options_: MadaraOptions): Source {
       if (!link || !href) return []
       const img = element.selectFirst("img")
       const title = (o.archiveTitleSelector ? element.selectFirst(o.archiveTitleSelector)?.text() : undefined) ?? link.text()
-      return [{ title, path: pathOf(href), thumbnailUrl: img ? cover(img) : undefined }]
+      return [{ title, path: pathOf(href), thumbnailUrl: img ? cover(img, true) : undefined }]
     })
     const card = (c: typeof cards[number], id: string): Manga => ({ url: id, title: c.title, thumbnailUrl: c.thumbnailUrl, sourceData: JSON.stringify({ path: c.path } satisfies MangaMemo) })
     if (!supportsPostId) return { mangas: cards.map((c) => card(c, c.path)), hasNextPage: next }
@@ -462,7 +473,7 @@ export function madara(options_: MadaraOptions): Source {
       artist: names(o.mangaDetailsSelectorArtist ?? "div.artist-content > a"),
       description,
       thumbnailUrl: thumbnail ? cover(thumbnail) : undefined,
-      status: statusElements.length ? toStatus(statusElements[statusElements.length - 1].text()) : "unknown",
+      status: statusElements.length ? toStatus(statusElements[statusElements.length - 1].text(), statusWords) : "unknown",
       genres: genres.filter((g) => !seen.has(g.toLowerCase()) && seen.add(g.toLowerCase())),
       sourceData: JSON.stringify(memo),
     }

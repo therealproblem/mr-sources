@@ -11,6 +11,10 @@ export interface ComiciViewerOptions {
   info: SourceInfo
   /** More "Filter by" choices: [label, path]. */
   extraFilterOptions?: [string, string][]
+  /** Kotlin's `getFilterOptions`: instead of the theme's "Filter by" choices. */
+  filterOptions?: [string, string][]
+  /** Where a list's series have their title. */
+  listTitleSelector?: string
 }
 
 interface SeriesSummary {
@@ -89,7 +93,7 @@ export function comiciviewer(o: ComiciViewerOptions): Source {
   function listPage(document: HTMLNode): MangasPage {
     const mangas = document.select("div.series-list-item").flatMap((item): Manga[] => {
       const link = item.selectFirst("a.series-list-item-link")
-      const title = item.selectFirst("div.series-list-item-h span[data-e2e=sliTitle]")?.text()
+      const title = item.selectFirst(o.listTitleSelector ?? "div.series-list-item-h span[data-e2e=sliTitle]")?.text()
       if (!link || !title) return []
       return [{ url: seriesHash(link.absUrl("href")), title, thumbnailUrl: item.selectFirst("img.series-list-item-img")?.absUrl("src") || undefined }]
     })
@@ -201,7 +205,7 @@ export function comiciviewer(o: ComiciViewerOptions): Source {
     },
 
     getFilterList(): Filter[] {
-      const choices = [...filterOptions, ...(o.extraFilterOptions ?? [])]
+      const choices = o.filterOptions ?? [...filterOptions, ...(o.extraFilterOptions ?? [])]
       return [{
         type: "select", id: "category", name: "Filter by", selected: 0,
         options: choices.map(([label, value]) => ({ label, value })),

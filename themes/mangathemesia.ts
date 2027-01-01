@@ -36,6 +36,8 @@ export interface MangaThemesiaOptions {
   chapterListSelector?: string
   /** Kotlin's `chapterFromElement` override: changes, or with undefined leaves out, each chapter parsed from its element. */
   chapterFromElement?: (chapter: Chapter, element: HTMLNode) => Chapter | undefined
+  /** Kotlin's `mangaDetailsParse` override: changes the details the theme read from the series page. */
+  details?: (document: HTMLNode, details: Partial<Manga>) => Partial<Manga>
   /** Attributes an image's address is read from, first found wins; "*src" matches any attribute ending in "src". */
   imageAttributes?: string[]
 }
@@ -245,7 +247,8 @@ export function mangathemesia(o: MangaThemesiaOptions): Source {
     },
 
     async getMangaDetails(manga) {
-      return details((await fetchPage(baseUrl + manga.url)).document)
+      const { document } = await fetchPage(baseUrl + manga.url)
+      return o.details ? o.details(document, details(document)) : details(document)
     },
 
     async getChapterList(manga) {

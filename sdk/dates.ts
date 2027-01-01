@@ -91,8 +91,8 @@ const relativeWords: [RegExp, number][] = [
   [words("year", "año", "ano", "năm", "yıl", "سنة", "سنوات"), 31536e6],
   [words("month", "mes", "tháng", "ay", "شهر", "أشهر", "شهور"), 2592e6],
   [words("week", "semana", "tuần", "hafta", "أسبوع", "أسابيع"), 6048e5],
-  [words("day", "día", "dia", "jour", "hari", "gün", "ngày", "giorni", "أيام", "天"), 864e5],
-  [words("hour", "hora", "heure", "jam", "saat", "giờ", "ore", "ساعة", "ساعات", "小时"), 36e5],
+  [words("day", "día", "dia", "jour", "hari", "gün", "ngày", "giorni", "giorno", "أيام", "天"), 864e5],
+  [words("hour", "hora", "heure", "jam", "saat", "giờ", "ore", "ora", "ساعة", "ساعات", "小时"), 36e5],
   [words("minute", "minuto", "min", "menit", "dakika", "phút", "دقيقة", "دقائق"), 6e4],
   [words("second", "segundo", "sec", "detik", "saniye", "giây", "ثانية", "ثوان"), 1e3],
 ]

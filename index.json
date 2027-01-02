@@ -1,0 +1,2887 @@
+{
+  "name": "Jo SFW Repo",
+  "sources": [
+    {
+      "id": "299423548273637501",
+      "name": "Comic Growl",
+      "lang": "all",
+      "version": "1.1.0",
+      "baseUrl": "https://comic-growl.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/comicgrowl/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/all.comicgrowl.js",
+      "sha256": "7ade5a395476c62b10670bf15a93089c5f7c425a6dacded04fc3854265a27f35"
+    },
+    {
+      "id": "6404943692147160087",
+      "name": "MangaDex",
+      "lang": "all",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4638673959522768501",
+      "name": "MangaDex",
+      "lang": "af",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "987803387023224960",
+      "name": "MangaDex",
+      "lang": "sq",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3339599426223341161",
+      "name": "MangaDex",
+      "lang": "ar",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "9127464796236242233",
+      "name": "MangaDex",
+      "lang": "az",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1553736397938752611",
+      "name": "MangaDex",
+      "lang": "eu",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3601180820582582605",
+      "name": "MangaDex",
+      "lang": "be",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4150470519566206911",
+      "name": "MangaDex",
+      "lang": "bn",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5463447640980279236",
+      "name": "MangaDex",
+      "lang": "bg",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1347402746269051958",
+      "name": "MangaDex",
+      "lang": "my",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5860541308324630662",
+      "name": "MangaDex",
+      "lang": "ca",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5148895169070562838",
+      "name": "MangaDex",
+      "lang": "zh-Hans",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1493666528525752601",
+      "name": "MangaDex",
+      "lang": "zh-Hant",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2072928884077964642",
+      "name": "MangaDex",
+      "lang": "cv",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8548374501079910130",
+      "name": "MangaDex",
+      "lang": "hr",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3578612018159256808",
+      "name": "MangaDex",
+      "lang": "cs",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "425785191804166217",
+      "name": "MangaDex",
+      "lang": "da",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "6750440049024086587",
+      "name": "MangaDex",
+      "lang": "nl",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2499283573021220255",
+      "name": "MangaDex",
+      "lang": "en",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2819252027406613931",
+      "name": "MangaDex",
+      "lang": "eo",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8773024089257004344",
+      "name": "MangaDex",
+      "lang": "et",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8578871918181236609",
+      "name": "MangaDex",
+      "lang": "fil",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8254121249433835847",
+      "name": "MangaDex",
+      "lang": "fi",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4505830566611664829",
+      "name": "MangaDex",
+      "lang": "fr",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8952567078513962586",
+      "name": "MangaDex",
+      "lang": "ka",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5098537545549490547",
+      "name": "MangaDex",
+      "lang": "de",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3260701926561129943",
+      "name": "MangaDex",
+      "lang": "el",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1424273154577029558",
+      "name": "MangaDex",
+      "lang": "he",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "6840513937945146538",
+      "name": "MangaDex",
+      "lang": "hi",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4284949320785450865",
+      "name": "MangaDex",
+      "lang": "hu",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3686775439235747344",
+      "name": "MangaDex",
+      "lang": "ga",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3807502156582598786",
+      "name": "MangaDex",
+      "lang": "id",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1952071260038453057",
+      "name": "MangaDex",
+      "lang": "it",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1411768577036936240",
+      "name": "MangaDex",
+      "lang": "ja",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1573550798452063564",
+      "name": "MangaDex",
+      "lang": "jv",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8884149958776527952",
+      "name": "MangaDex",
+      "lang": "kk",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3285208643537017688",
+      "name": "MangaDex",
+      "lang": "ko",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "764587568075398530",
+      "name": "MangaDex",
+      "lang": "la",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "737986167355114438",
+      "name": "MangaDex",
+      "lang": "lt",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1471784905273036181",
+      "name": "MangaDex",
+      "lang": "ms",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5967745367608513818",
+      "name": "MangaDex",
+      "lang": "mn",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "954368055061084457",
+      "name": "MangaDex",
+      "lang": "ne",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4872213291993424667",
+      "name": "MangaDex",
+      "lang": "no",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3781216447842245147",
+      "name": "MangaDex",
+      "lang": "fa",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "8033579885162383068",
+      "name": "MangaDex",
+      "lang": "pl",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2655149515337070132",
+      "name": "MangaDex",
+      "lang": "pt-BR",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5189216366882819742",
+      "name": "MangaDex",
+      "lang": "pt",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4774459486579224459",
+      "name": "MangaDex",
+      "lang": "ro",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2098905203823335614",
+      "name": "MangaDex",
+      "lang": "ru",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3507378005483435886",
+      "name": "MangaDex",
+      "lang": "sr",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2875503798326600410",
+      "name": "MangaDex",
+      "lang": "sk",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4938773340256184018",
+      "name": "MangaDex",
+      "lang": "es-419",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "6400665728063187402",
+      "name": "MangaDex",
+      "lang": "es",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1145824452519314725",
+      "name": "MangaDex",
+      "lang": "sv",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "4273071356706429527",
+      "name": "MangaDex",
+      "lang": "ta",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "6886894829142702925",
+      "name": "MangaDex",
+      "lang": "te",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "1713554459881080228",
+      "name": "MangaDex",
+      "lang": "th",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3846770256925560569",
+      "name": "MangaDex",
+      "lang": "tr",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "5779037855201976894",
+      "name": "MangaDex",
+      "lang": "uk",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "72800122520214493",
+      "name": "MangaDex",
+      "lang": "ur",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "2838715564514827672",
+      "name": "MangaDex",
+      "lang": "uz",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "9194073792736219759",
+      "name": "MangaDex",
+      "lang": "vi",
+      "version": "1.0.3",
+      "baseUrl": "https://mangadex.org",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "api.mangadex.org",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "imageHeaders": {
+        "User-Agent": "Honya"
+      },
+      "apiVersion": 3,
+      "file": "sources/all.mangadex.js",
+      "sha256": "b4faeb9d1b6701e66fc299a6e337ad7ec1b0e72532549580846284cf27421cce"
+    },
+    {
+      "id": "3717103867132681399",
+      "name": "Pepper&Carrot",
+      "lang": "en",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "6165881221950830721",
+      "name": "Pepper&Carrot",
+      "lang": "ja",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "4651823155460600022",
+      "name": "Pepper&Carrot",
+      "lang": "zh",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "7113735609798927379",
+      "name": "Pepper&Carrot",
+      "lang": "ko",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "377155379521692942",
+      "name": "Pepper&Carrot",
+      "lang": "es",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "2425121988128812194",
+      "name": "Pepper&Carrot",
+      "lang": "fr",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "699545521251015363",
+      "name": "Pepper&Carrot",
+      "lang": "de",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "5426603323503143528",
+      "name": "Pepper&Carrot",
+      "lang": "id",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "260846947757439928",
+      "name": "Pepper&Carrot",
+      "lang": "pt-BR",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "8782613666392461545",
+      "name": "Pepper&Carrot",
+      "lang": "vi",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "1797554907736656784",
+      "name": "Pepper&Carrot",
+      "lang": "it",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "2401372991067169719",
+      "name": "Pepper&Carrot",
+      "lang": "ru",
+      "version": "1.2.1",
+      "baseUrl": "https://www.peppercarrot.com",
+      "icon": "https://www.peppercarrot.com/core/img/favicon.png",
+      "apiVersion": 2,
+      "file": "sources/all.peppercarrot.js",
+      "sha256": "063bed9149202eeb3d372c9acc84577d4f244934a6ce213788e1b4dbacd4d2c2"
+    },
+    {
+      "id": "7487319247633385575",
+      "name": "Comic Verse",
+      "lang": "ar",
+      "version": "1.3.4",
+      "baseUrl": "https://arcomixverse.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/comicverse/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/ar.comicverse.js",
+      "sha256": "0fe8f35ba426322617da86aace5d1ddb213bb0a0738771a61adca98e0eab1dc4"
+    },
+    {
+      "id": "5702082694566979718",
+      "name": "شبكة كونان العربية",
+      "lang": "ar",
+      "version": "1.6.3.1",
+      "baseUrl": "https://manga.detectiveconanar.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/detectiveconanar/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.detectiveconanar.js",
+      "sha256": "d5c4f2edd6448f5e90b29fffb360349f09c679d087a40ab237a0419b91c549f3"
+    },
+    {
+      "id": "4177563748162518441",
+      "name": "Hizo Manga",
+      "lang": "ar",
+      "version": "1.6.1.1",
+      "baseUrl": "https://hizomanga.net",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/hizomanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.hizomanga.js",
+      "sha256": "bbeb95673837a47bf2b22645f35e60586ef3cf7935a693f4af7c7dfe59b1aefe"
+    },
+    {
+      "id": "323105186892383931",
+      "name": "Loner Translations",
+      "lang": "ar",
+      "version": "1.3.0",
+      "baseUrl": "https://loner-tl.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/lonertranslations/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/ar.lonertranslations.js",
+      "sha256": "7665c09ee26d9e86a085425bec729a6c2a2d54a6d0a1efef901ccfa3519287bb"
+    },
+    {
+      "id": "1073624495230267708",
+      "name": "مانجا العاشق",
+      "lang": "ar",
+      "version": "1.6.5.2",
+      "baseUrl": "https://3asq.online",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/manga3asq/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.manga3asq.js",
+      "sha256": "90c3fd21a5c73840c1194a1652022e6cab8c74c448d73f0fa8b10b638858494f"
+    },
+    {
+      "id": "3568795724496898351",
+      "name": "مانجا لينك",
+      "lang": "ar",
+      "version": "1.6.5.1",
+      "baseUrl": "https://link-manga.net",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangalink/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.mangalink.js",
+      "sha256": "5b33e015bc50476cac5ff8ff333fe4b5750d46badd1b4e466e9fdf47e58ba2bb"
+    },
+    {
+      "id": "2589550143244611118",
+      "name": "MangaLionz",
+      "lang": "ar",
+      "version": "1.6.5.1",
+      "baseUrl": "https://manga-lionz.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangalionz/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.mangalionz.js",
+      "sha256": "62d5ead6de1caa1fe4ecd67ceeaa2c9867c9ff848edeb4953dfd5a3eebdec9e3"
+    },
+    {
+      "id": "2436176998646301840",
+      "name": "MangaSpark",
+      "lang": "ar",
+      "version": "1.6.9.1",
+      "baseUrl": "https://sparkmanga.net",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangaspark/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.mangaspark.js",
+      "sha256": "43f5b969cf7c8a38280061821798d4eee44e4f69d49aa442a21112ef22c41b47"
+    },
+    {
+      "id": "6058166507489091982",
+      "name": "Manga Starz",
+      "lang": "ar",
+      "version": "1.6.11",
+      "baseUrl": "https://starzmanga.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangastarz/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "starzmanga.org",
+          "permits": 5,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/ar.mangastarz.js",
+      "sha256": "5e25838b9652eaabe725305ff83b124d570af2456c7813d9ff65f73aaeca6d46"
+    },
+    {
+      "id": "6170348197605244575",
+      "name": "XSano Manga",
+      "lang": "ar",
+      "version": "1.3.0",
+      "baseUrl": "https://www.xsano-manga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/xsanomanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": false,
+      "apiVersion": 2,
+      "file": "sources/ar.xsanomanga.js",
+      "sha256": "ec5ef06e0c524408776bacbfc76912b1fb5875ca8745366626c499e1dbfd439a"
+    },
+    {
+      "id": "8513894820944573933",
+      "name": "Akaza Scans",
+      "lang": "en",
+      "version": "1.1.0",
+      "baseUrl": "https://akazascans.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/akazascans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.akazascans.js",
+      "sha256": "ea8c02bfff79aceba8860cc3e3316d776f1956890841703aa67bdcc8d26c71cd"
+    },
+    {
+      "id": "1931493862544259486",
+      "name": "Aster Scans",
+      "lang": "en",
+      "version": "1.1.0",
+      "baseUrl": "https://asterscans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asterscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.asterscans.js",
+      "sha256": "db3b41e80fad6870610e9e48b531d55c818bd3e2c704d8bcb4959b386a993578"
+    },
+    {
+      "id": "6247824327199706550",
+      "name": "Asura Scans",
+      "lang": "en",
+      "version": "1.0.2",
+      "baseUrl": "https://asurascans.com",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asurascans/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "asurascans.com",
+          "permits": 2,
+          "periodMs": 2000
+        },
+        {
+          "host": "api.asurascans.com",
+          "permits": 2,
+          "periodMs": 2000
+        }
+      ],
+      "apiVersion": 2,
+      "file": "sources/en.asurascans.js",
+      "sha256": "5ee7a7e5900fc03607dc15d4333c70f0a31bd27b2c9e9029ab11f35fa12ebfe2"
+    },
+    {
+      "id": "7909401032149692930",
+      "name": "Borat Scans",
+      "lang": "en",
+      "version": "1.6.0",
+      "baseUrl": "https://boratscans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/boratscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.boratscans.js",
+      "sha256": "720aca2c180b0fc4040198c94eed726243a2661ab92896c0613face83fbca082"
+    },
+    {
+      "id": "2508161185079893589",
+      "name": "Comici Manga",
+      "lang": "en",
+      "version": "1.1.0",
+      "baseUrl": "https://manga.comici.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comicimanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/en.comicimanga.js",
+      "sha256": "a9888506e3034c3d4b0c10faf9828624706f8e8886dfeb72a9866ee467ffc670"
+    },
+    {
+      "id": "6573506892686767219",
+      "name": "DragonTea",
+      "lang": "en",
+      "version": "1.6.5",
+      "baseUrl": "https://dragontea.ink",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/dragontea/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "dragontea.ink",
+          "permits": 1,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.dragontea.js",
+      "sha256": "05350dae1f5864a9e49e386d38890a97bc63fec924afa1903aa8c10eb996840d"
+    },
+    {
+      "id": "1124131000360667434",
+      "name": "Scythe Scans",
+      "lang": "en",
+      "version": "1.1.10",
+      "baseUrl": "https://scythescans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/erosscans/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "scythescans.com",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.erosscans.js",
+      "sha256": "778255530fb3f84ccc7d3d6b7c28d32fd51913aebe9d085dca8b1b44737ada08"
+    },
+    {
+      "id": "8531542650987673943",
+      "name": "Flame Comics",
+      "lang": "en",
+      "version": "1.0.2",
+      "baseUrl": "https://flamecomics.xyz",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/flamecomics/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "flamecomics.xyz",
+          "permits": 2,
+          "periodMs": 2000
+        }
+      ],
+      "apiVersion": 2,
+      "file": "sources/en.flamecomics.js",
+      "sha256": "0757f7267ab159f924c6ef89512b8e5089e5f969afe6f275a6f58599259e6c38"
+    },
+    {
+      "id": "5246625723235112128",
+      "name": "GakaMangas",
+      "lang": "en",
+      "version": "1.6.1",
+      "baseUrl": "https://gakamangas.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/gakamangas/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.gakamangas.js",
+      "sha256": "8be41870f112cc5f73377270c0de4860e67ab19e7efabfffee885d8cc2c25e27"
+    },
+    {
+      "id": "6311653253665366075",
+      "name": "Hive Scans",
+      "lang": "en",
+      "version": "1.0.3",
+      "baseUrl": "https://hivetoons.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hivescans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/en.hivescans.js",
+      "sha256": "f9df2035967a14d29813f5107a8b1f6a08bca807da7869ea4cc984339c6d7e2c"
+    },
+    {
+      "id": "7925933833035450162",
+      "name": "Lagoon Scans",
+      "lang": "en",
+      "version": "1.1.2",
+      "baseUrl": "https://lagoonscans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lagoonscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.lagoonscans.js",
+      "sha256": "0ab270d0533d4ecc8c003def767c212cdef766c573929b2c800d45d720959000"
+    },
+    {
+      "id": "8802607595629671202",
+      "name": "LHTranslation",
+      "lang": "en",
+      "version": "1.6.1",
+      "baseUrl": "https://lhtranslation.net",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lhtranslation/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.lhtranslation.js",
+      "sha256": "984a7305c08726c6731dd05c3767e702cea4a0248239a5b14e5bdfdc6aad3364"
+    },
+    {
+      "id": "3971812949560196318",
+      "name": "Lovesjane Scans",
+      "lang": "en",
+      "version": "1.6.1",
+      "baseUrl": "https://lovesjane.site",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lovesjanescans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.lovesjanescans.js",
+      "sha256": "568d1f93ed11f2fd5b9108ec33ad7d0ed0c16f0882e312d691c6ac3d583a29a3"
+    },
+    {
+      "id": "5229341270935044914",
+      "name": "Manga Eclipse",
+      "lang": "en",
+      "version": "1.6.0",
+      "baseUrl": "https://mangaeclipse.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangaeclipse/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.mangaeclipse.js",
+      "sha256": "29c69cca5e63057606f9d9b9efbb4979318057d42bdc63a47842f96af0836c33"
+    },
+    {
+      "id": "6484561431658238800",
+      "name": "MangaFox",
+      "lang": "en",
+      "version": "1.0.0",
+      "baseUrl": "https://fanfox.net",
+      "supportsLatest": true,
+      "rateLimits": [
+        {
+          "host": "fanfox.net",
+          "permits": 1,
+          "periodMs": 1000
+        },
+        {
+          "host": "m.fanfox.net",
+          "permits": 1,
+          "periodMs": 1000
+        }
+      ],
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangafox/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/en.mangafox.js",
+      "sha256": "65a0c9ed9aa96e8afbbcfc69a8975fe856874e998ffbad78e7d343fc20b8accb"
+    },
+    {
+      "supportsLatest": true,
+      "id": "2528986671771677900",
+      "name": "Mangakakalot",
+      "lang": "en",
+      "version": "1.0.3",
+      "baseUrl": "https://www.mangagoku.com",
+      "rateLimits": [
+        {
+          "host": "www.mangagoku.com",
+          "permits": 2,
+          "periodMs": 1000
+        }
+      ],
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangakakalot/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/en.mangakakalot.js",
+      "sha256": "a5ed4dbd1ddc8c33f657fda452970cef509f0e930357deb7dca655cccd95894c"
+    },
+    {
+      "supportsLatest": true,
+      "id": "1024627298672457456",
+      "name": "Manganato",
+      "lang": "en",
+      "version": "1.0.2",
+      "baseUrl": "https://www.saiyanmanga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manganelo/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/en.manganato.js",
+      "sha256": "7bbf46c4276c2aa8e12491333635e42b6059b190657f7224925529caba97c321"
+    },
+    {
+      "id": "8448310129093543312",
+      "name": "MangaPill",
+      "lang": "en",
+      "version": "1.0.0",
+      "baseUrl": "https://mangapill.com",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangapill/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/en.mangapill.js",
+      "sha256": "e3449ef5a52e8e0d725119d6893d54c76bc3f71832e96430ced2c0cd5a767b2d"
+    },
+    {
+      "id": "3606721916149050760",
+      "name": "Mangasushi",
+      "lang": "en",
+      "version": "1.6.3",
+      "baseUrl": "https://mangasushi.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangasushi/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.mangasushi.js",
+      "sha256": "8a048ffbacb98a01ebaec393adba6f8759f5f6cdfc4058c55c9f6faa9af503ae"
+    },
+    {
+      "id": "1983630122600815139",
+      "name": "Manga Trend",
+      "lang": "en",
+      "version": "1.1.0",
+      "baseUrl": "https://mangatrend.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangatrend/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.mangatrend.js",
+      "sha256": "64f153d60672601277877af42f2361d55a44a2f455b4c2501a5be89d7759c254"
+    },
+    {
+      "id": "7638481723868333116",
+      "name": "ManhuaHot",
+      "lang": "en",
+      "version": "1.6.1",
+      "baseUrl": "https://manhuahot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuahot/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.manhuahot.js",
+      "sha256": "75086bcd69363f8cf9b9d3fc9ffad9e4dab6fe7a7241f949aa80662fd2054282"
+    },
+    {
+      "id": "9030178752551947945",
+      "name": "Manhua Plus",
+      "lang": "en",
+      "version": "1.6.8",
+      "baseUrl": "https://manhuaplus.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuaplus/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.manhuaplus.js",
+      "sha256": "a4b94448e659ca48be09066398282297a591cc9ba4ec82d05da07edc1f7ec0a9"
+    },
+    {
+      "id": "3254222168243176446",
+      "name": "Novatoon",
+      "lang": "en",
+      "version": "1.1.0",
+      "baseUrl": "https://novatoon.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/novatoon/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.novatoon.js",
+      "sha256": "27e6009e70d8d954e45191874fae7e2a5a4be59f9afb53b2d3a0a4716ee1829c"
+    },
+    {
+      "id": "475657908968876226",
+      "name": "Nyrax Manga",
+      "lang": "en",
+      "version": "1.1.28",
+      "baseUrl": "https://nyraxmanga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nyraxmanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.nyraxmanga.js",
+      "sha256": "49fb86e4bdb9bdc63e260f55824bfb49b3cb39128fca769641b3081ccf43af91"
+    },
+    {
+      "id": "6998882641562544524",
+      "name": "Public Domain Comics",
+      "lang": "en",
+      "version": "1.2.0",
+      "baseUrl": "https://archive.org",
+      "apiVersion": 2,
+      "file": "sources/en.publicdomaincomics.js",
+      "sha256": "510d9dc9b65adf47b538368ce0503d37ff425b12769839ebc9790007d5e980f0"
+    },
+    {
+      "id": "263040414613624318",
+      "name": "Rackus",
+      "lang": "en",
+      "version": "1.1.7",
+      "baseUrl": "https://rackusreads.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/rackus/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.rackus.js",
+      "sha256": "29c200ce2fe093afc61757b6c9c2c3571e5488c783abd4e9df603d6ee8113a7c"
+    },
+    {
+      "id": "5756634909776784131",
+      "name": "Sleepy Translations",
+      "lang": "en",
+      "version": "1.6.1",
+      "baseUrl": "https://sleepytranslations.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/sleepytranslations/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.sleepytranslations.js",
+      "sha256": "cade18ce04fab521b04c37c7326244d4a1d174bcb2535279fbfa0d07197a2a1c"
+    },
+    {
+      "id": "1435116756378369709",
+      "name": "TCB Scans",
+      "lang": "en",
+      "version": "1.0.1",
+      "baseUrl": "https://tcbonepiecechapters.com",
+      "supportsLatest": false,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/tcbscans/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/en.tcbscans.js",
+      "sha256": "999bfc345a73596003b5f1b8095d756defc4732318ee82374857b4b4e477d4c8"
+    },
+    {
+      "id": "6032516943051342273",
+      "name": "TritiniaScans",
+      "lang": "en",
+      "version": "1.6.4",
+      "baseUrl": "https://tritinia.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/tritiniascans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.tritiniascans.js",
+      "sha256": "7d117106b07f9beffbb82e6ee9b37da424fa1d5075ccfea823303faa9a48ac27"
+    },
+    {
+      "id": "9079184529211162476",
+      "name": "Violet Scans",
+      "lang": "en",
+      "version": "1.1.6",
+      "baseUrl": "https://violetmanga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/violetscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/en.violetscans.js",
+      "sha256": "6ce28d3d852b267daf5564036a95bf72849bf7f36d017563759ae2922648d17e"
+    },
+    {
+      "id": "2559570015828016575",
+      "name": "Vortex Scans",
+      "lang": "en",
+      "version": "1.0.4",
+      "baseUrl": "https://vortexscans.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/vortexscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/en.vortexscans.js",
+      "sha256": "9a21da5f8c09a96f6c9efcf2a51254b1938daa1e3ea9f6738ef91d980e28b0dc"
+    },
+    {
+      "id": "2131019126180322627",
+      "name": "Weeb Central",
+      "lang": "en",
+      "version": "1.0.4",
+      "baseUrl": "https://weebcentral.com",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/weebcentral/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "weebcentral.com",
+          "permits": 1,
+          "periodMs": 2000
+        }
+      ],
+      "imageHeaders": {
+        "Accept": "image/avif,image/webp,*/*"
+      },
+      "apiVersion": 2,
+      "file": "sources/en.weebcentral.js",
+      "sha256": "02da538f8f78748fdda0e3f060852155f52faef92673624ab03e2b2065ef2757"
+    },
+    {
+      "id": "1598762687295904337",
+      "name": "BokugenTranslation",
+      "lang": "es",
+      "version": "1.1.19",
+      "baseUrl": "https://bokugents.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/bokugentranslation/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "bokugents.com",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.bokugentranslation.js",
+      "sha256": "a65f24ff4b23df2f2e138e03be061d2dfef587a1d734c27ae2c91f8fdf57c9ea"
+    },
+    {
+      "id": "1814471239661920836",
+      "name": "Cerberus Series",
+      "lang": "es",
+      "version": "1.1.1",
+      "baseUrl": "https://legionscans.com/wp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/cerberusseries/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.cerberusseries.js",
+      "sha256": "718e584a267f4505bb86270f85cef36034a0e207a0230685674ba28c5a917605"
+    },
+    {
+      "id": "1626637101814976364",
+      "name": "Dat-Gar Scan",
+      "lang": "es",
+      "version": "1.3.1",
+      "baseUrl": "https://datgarscanlation.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/datgarscanlation/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "datgarscanlation.blogspot.com",
+          "permits": 2,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": false,
+      "apiVersion": 2,
+      "file": "sources/es.datgarscanlation.js",
+      "sha256": "fa2808585d8c36bde560dc20f6ca2229a8806dc499fe8a8585d33ac7e7ae37b6"
+    },
+    {
+      "id": "8879875375160764811",
+      "name": "Inmortal Scan",
+      "lang": "es",
+      "version": "1.6.5",
+      "baseUrl": "https://scan-inmortal.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/inmortalscan/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.inmortalscan.js",
+      "sha256": "d366119ec71f36727295b86da812b8364f27048ce6ae1a029c1a12792ccbce59"
+    },
+    {
+      "id": "609477585841458199",
+      "name": "Inventario Oculto",
+      "lang": "es",
+      "version": "1.6.1",
+      "baseUrl": "https://inventariooculto.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/inventariooculto/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.inventariooculto.js",
+      "sha256": "991466ba077224851d46ed4882f189d4c82c0f82d2674206908460ea81e24032"
+    },
+    {
+      "id": "475788948976592183",
+      "name": "Kazoku Den",
+      "lang": "es",
+      "version": "1.6.0",
+      "baseUrl": "https://www.kazokuden.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/kazokuden/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.kazokuden.js",
+      "sha256": "c1a77d302e8e6be2aadf58cab98839c92e14c029f6693bd14ebbb045813b2e6e"
+    },
+    {
+      "id": "5937472249278743372",
+      "name": "Marmota",
+      "lang": "es",
+      "version": "1.6.0",
+      "baseUrl": "https://marmota.me",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/marmota/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.marmota.js",
+      "sha256": "7f2450461487102bf8d171ee46a420e35d51a82142dfcdad21a12a38808f00d7"
+    },
+    {
+      "id": "5862188113261788590",
+      "name": "Monopoly Scan",
+      "lang": "es",
+      "version": "1.6.0",
+      "baseUrl": "https://monopolymanhua.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/monopolyscan/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.monopolyscan.js",
+      "sha256": "e86394e630f2e2b592c1a95a0fe75d5b7d264f4749330cd4342216744f248d39"
+    },
+    {
+      "id": "1348827658894665970",
+      "name": "Ragnarok Scanlation",
+      "lang": "es",
+      "version": "1.6.4",
+      "baseUrl": "https://ragnarokscanlation.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/ragnarokscanlation/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.ragnarokscanlation.js",
+      "sha256": "49cd309c8a94f7be12516fbe94241abd60d422516474a45cb14bb6216eb174a4"
+    },
+    {
+      "id": "1527666187989988991",
+      "name": "Rakuen Translations",
+      "lang": "es",
+      "version": "1.1.0",
+      "baseUrl": "https://rakuentranslations.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/rakuentranslations/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.rakuentranslations.js",
+      "sha256": "b6b61eeff5efa2085d57a7c5c6cb5bb70776701d8f39ffdf503b5315bc2ee1ef"
+    },
+    {
+      "id": "1245067583654716116",
+      "name": "RichtoScan",
+      "lang": "es",
+      "version": "1.6.5",
+      "baseUrl": "https://r1.richtoon.top",
+      "rateLimits": [
+        {
+          "host": "r1.richtoon.top",
+          "permits": 2,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.richtoscan.js",
+      "sha256": "da135b6dc2ecfe1685c3e8dd405890524d623304e9eafdd5b86900126c0d5f90"
+    },
+    {
+      "id": "6130972683394103021",
+      "name": "UnderTranslations",
+      "lang": "es",
+      "version": "1.1.0",
+      "baseUrl": "https://undertranslations.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/es/undertranslations/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/es.undertranslations.js",
+      "sha256": "2bbcc74fb95078c66034798df966d15ab94fc0541ba6d4ca15ee586acccf5166"
+    },
+    {
+      "id": "9109975566949298786",
+      "name": "MangaShelf",
+      "lang": "he",
+      "version": "1.6.0",
+      "baseUrl": "https://mangashelf.co.il",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/he/mangashelf/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/he.mangashelf.js",
+      "sha256": "06e1766c27bad1a8443abf53895d0f23bda0b285765e9c51fc56a08d5a693e43"
+    },
+    {
+      "id": "5213948951740602020",
+      "name": "KlikManga",
+      "lang": "id",
+      "version": "1.6.5",
+      "baseUrl": "https://klikmanga.org",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/klikmanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/id.klikmanga.js",
+      "sha256": "e4fdb03790247b1f0363f953ae76cb3a16f87c47e34976fe682e9f9b570dcf8a"
+    },
+    {
+      "id": "3545985978448263801",
+      "name": "Kuro Manga",
+      "lang": "id",
+      "version": "1.1.2",
+      "baseUrl": "https://kuromanga.id",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/kuromanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/id.kuromanga.js",
+      "sha256": "b793166af7172317cc5203cf7a2aba5d832ff0548cc1b858183ab3465b69ac1a"
+    },
+    {
+      "id": "1601772753251290758",
+      "name": "LepoyTL",
+      "lang": "id",
+      "version": "1.3.3",
+      "baseUrl": "https://www.lepoytl.my.id",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/lepoytl/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/id.lepoytl.js",
+      "sha256": "5356ba27bdb12bfd62f2a4f9b1ec2f3c3e450a37e56f62f80c7a8d857db4efca"
+    },
+    {
+      "id": "3111049819536223391",
+      "name": "Manhwa List",
+      "lang": "id",
+      "version": "1.1.8",
+      "baseUrl": "https://m1.manhwalist.my.id",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/manhwalistid/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "m1.manhwalist.my.id",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/id.manhwalistid.js",
+      "sha256": "dd073cd2ad7192476c853cb3b1de9a1dfc534799322f20596752c5f3aeaceaae"
+    },
+    {
+      "id": "5360960267485387879",
+      "name": "Ngomik (unoriginal)",
+      "lang": "id",
+      "version": "1.1.6",
+      "baseUrl": "https://02.ngomik.cc",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/ngomik/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/id.ngomik.js",
+      "sha256": "3ff688df8adb65a8ac8889f62fa325e7bc96217d85693cf9f7eb78b11c37a039"
+    },
+    {
+      "id": "2636071300407720294",
+      "name": "Noromax",
+      "lang": "id",
+      "version": "1.1.5",
+      "baseUrl": "https://noromax02.my.id",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/noromax/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/id.noromax.js",
+      "sha256": "fc7f0cafedd69bc77f019886088e7055512a0cf73ac69c59b75cee628c54f4d5"
+    },
+    {
+      "id": "7106013231844823613",
+      "name": "ShiyuraSub",
+      "lang": "id",
+      "version": "1.3.1",
+      "baseUrl": "https://shiyurasub.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/id/shiyurasub/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": false,
+      "apiVersion": 2,
+      "file": "sources/id.shiyurasub.js",
+      "sha256": "18bfdd6fe37a23a25cfbfcca710b83bfa60409d3c812cd876a27028d97eb896a"
+    },
+    {
+      "id": "8234656044798917709",
+      "name": "AnimeShinigami",
+      "lang": "it",
+      "version": "1.6.0",
+      "baseUrl": "https://www.animeshinigami.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/it/animeshinigami/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/it.animeshinigami.js",
+      "sha256": "39e1f107c3203c6b4ae319a5d34d18a34f3cb1ceeaf755afc53e625bc12f0e6c"
+    },
+    {
+      "id": "7733551911826034167",
+      "name": "Shinobi Scans",
+      "lang": "it",
+      "version": "1.6.1",
+      "baseUrl": "https://shinobiscans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/it/shinobiscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/it.shinobiscans.js",
+      "sha256": "8c8ad433fdab1c26c79ceb7a6ed5fffb8720f8926d82c9889c62ae049d747fe1"
+    },
+    {
+      "id": "6455606609436338494",
+      "name": "Asacomi",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://asacomi.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/asacomi/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.asacomi.js",
+      "sha256": "273ec0b0a78b9a84174bb8840f5e44dea51ef0ac4b5fecaa3ec9a3c13dc519f8"
+    },
+    {
+      "id": "3726193166490568923",
+      "name": "Bibibi Comic",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://bibibi-comic.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/bibibicomic/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.bibibicomic.js",
+      "sha256": "9c2439982a8200b8b90e05ca660eb9fb9741eff96881251aec6ccf4468c0c168"
+    },
+    {
+      "id": "6626616605316433619",
+      "name": "Comic Pash",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comicpash.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/comicpash/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.comicpash.js",
+      "sha256": "0c2d61d9e20995caf4b3db71805aa615667b23f7ade90792dcdb0befbcfca862"
+    },
+    {
+      "id": "6786869574657969795",
+      "name": "Comic Ride",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comicride.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/comicride/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.comicride.js",
+      "sha256": "d0dc99002f2b03234e1b57bc9c06b687452801da0649910248dbbf50d9c37e22"
+    },
+    {
+      "id": "1887776535756811938",
+      "name": "Comic Room Base",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comic-room-base.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/comicroombase/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.comicroombase.js",
+      "sha256": "1f966d9edc2015913796f4c05aa52b8d2af8c5cdcf1d870f46d45e243e22c6f8"
+    },
+    {
+      "id": "58641447023846824",
+      "name": "Comirela",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comirela.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/comirela/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.comirela.js",
+      "sha256": "1352bb56cbd6b344700dd7c13b97808697074ad668dea07a0da2c0bb0c567f04"
+    },
+    {
+      "id": "6820605856874807465",
+      "name": "Hana To Yume+",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://hanayume.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/hanayume/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.hanayume.js",
+      "sha256": "c4a9de2483e89d1c23b8c2bce7662282abadbc0428aa3c4cef3d22e93f768648"
+    },
+    {
+      "id": "5820719158683766054",
+      "name": "HAYA Comic",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://hayacomic.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/hayacomic/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.hayacomic.js",
+      "sha256": "caa8795318c926b1e7c4479fd9b12a184db59031e39f0b6f7de95be5f99ff83e"
+    },
+    {
+      "id": "6981500022236807277",
+      "name": "HERO'S Web",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://heros-web.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/herosweb/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.herosweb.js",
+      "sha256": "0e00bbbbcc35bc7baed80ac282a3fa46e0cf5c75c518ec3d32708bd614e8e70f"
+    },
+    {
+      "id": "2876739237900975302",
+      "name": "J-N Books",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comic.j-nbooks.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/jnbooks/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.jnbooks.js",
+      "sha256": "bdd4ba9101e6fcc2a8ab6585d9f9521a9c961f7e75b6fab7613772b4da5cdec0"
+    },
+    {
+      "id": "645302785022492537",
+      "name": "KimiComi",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://kimicomi.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/kimicomi/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.kimicomi.js",
+      "sha256": "118d471179b56ddc231b01e15ef1d1b5ec1506e8397d2a7c558d11c4c7e626ee"
+    },
+    {
+      "id": "8826192789792786070",
+      "name": "MagKan",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://kansai.mag-garden.co.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/magkan/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.magkan.js",
+      "sha256": "8ce769e02d587a801606b0c6ab704db6fa3e843c638db593098f3a39e2186141"
+    },
+    {
+      "id": "6323380629311776595",
+      "name": "MangaBang Comics",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://comics.manga-bang.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/mangabang/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.mangabang.js",
+      "sha256": "145eaf94ce98074c55ad85809695bb486ade94b613fd53f1f1d9847f471d3383"
+    },
+    {
+      "id": "1497299793762441095",
+      "name": "MangaBu",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://mangabu.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/mangabu/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.mangabu.js",
+      "sha256": "86aa5dc11c0e35782dfdbabdf3952ffc975f416436feebb9c7c22a086bf032b3"
+    },
+    {
+      "id": "1153097454471755439",
+      "name": "Mangalt",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://mangalt.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/mangalt/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.mangalt.js",
+      "sha256": "45ef35000647da6d2ee66a234293fa4bf6993a1427324016ace2980bc10da224"
+    },
+    {
+      "id": "1066937743995646358",
+      "name": "Manga Zegra",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://manga-zegra.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/mangazegra/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.mangazegra.js",
+      "sha256": "567731945f9222c7405ef484c206803efe430d3949b3ab224c17f15d3fc0e3ba"
+    },
+    {
+      "id": "9122203163319944007",
+      "name": "Public Domain Manga",
+      "lang": "ja",
+      "version": "1.0.0",
+      "baseUrl": "https://dl.ndl.go.jp",
+      "apiVersion": 2,
+      "file": "sources/ja.publicdomainmanga.js",
+      "sha256": "843b702dfde3890a2e45f8d4584c7cd20877fdb477146f9ba22bc20c540c4802"
+    },
+    {
+      "id": "8784054084293367959",
+      "name": "RimacomiPlus",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://rimacomiplus.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/rimacomiplus/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.rimacomiplus.js",
+      "sha256": "8870c50bcbdfa5aae2b0c928406e1b21624ec68ef74d0c408dc4be6595fb926d"
+    },
+    {
+      "id": "5158991361251014104",
+      "name": "TakeComic",
+      "lang": "ja",
+      "version": "1.1.0",
+      "baseUrl": "https://takecomic.jp",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ja/takecomic/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 4,
+      "file": "sources/ja.takecomic.js",
+      "sha256": "0603920a9d168f885c808c8654038828e2a9bbb64415ad0d7157b8aec8b046cf"
+    },
+    {
+      "id": "6897166867127039489",
+      "name": "Apenas Uma Fã",
+      "lang": "pt-BR",
+      "version": "1.3.1",
+      "baseUrl": "https://apenasuma-fa.blogspot.com",
+      "supportsLatest": false,
+      "apiVersion": 2,
+      "file": "sources/pt.apenasumafa.js",
+      "sha256": "ecd1ca1b68989694228c835f30af188a302315f1bf832dbd35c4be4ab28bff76"
+    },
+    {
+      "id": "2962682340286299668",
+      "name": "Boruto Explorer",
+      "lang": "pt-BR",
+      "version": "1.6.2",
+      "baseUrl": "https://leitor.borutoexplorer.com.br",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/borutoexplorer/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "leitor.borutoexplorer.com.br",
+          "permits": 1,
+          "periodMs": 2000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/pt.borutoexplorer.js",
+      "sha256": "dc92c3d67d6dcba16317f4378e4ace9b214519026663c98d0392df04484b03ee"
+    },
+    {
+      "id": "5738568067614123099",
+      "name": "Duo Scans",
+      "lang": "pt-BR",
+      "version": "1.3.0",
+      "baseUrl": "https://duoscanlators.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/duoscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/pt.duoscans.js",
+      "sha256": "ff5dbf9794d69b69a9b2da262302d0917ba516915ed6270058102e98ac7d86fe"
+    },
+    {
+      "id": "5221484950287110636",
+      "name": "Kami Sama Explorer",
+      "lang": "pt-BR",
+      "version": "1.6.3",
+      "baseUrl": "https://leitor.kamisama.com.br",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/kamisamaexplorer/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "leitor.kamisama.com.br",
+          "permits": 1,
+          "periodMs": 2000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/pt.kamisamaexplorer.js",
+      "sha256": "ced4c00bf719a2faa5d2e5783dc60315fef056ec0a6d0f17709fa5d7ea281d2a"
+    },
+    {
+      "id": "11864058740306611",
+      "name": "Ler 999",
+      "lang": "pt-BR",
+      "version": "1.3.1",
+      "baseUrl": "https://ler999.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/ler999/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "ler999.blogspot.com",
+          "permits": 1,
+          "periodMs": 2000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/pt.ler999.js",
+      "sha256": "2a62631fc15d761da84353663c5cc10672de5a9922c0f8b22fd3cc60c8d3aa53"
+    },
+    {
+      "id": "4392067503694697213",
+      "name": "Ninja Scan",
+      "lang": "pt-BR",
+      "version": "1.6.3",
+      "baseUrl": "https://ninjacomics.xyz",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/ninjascan/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "ninjacomics.xyz",
+          "permits": 2,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/pt.ninjascan.js",
+      "sha256": "ff406f5f733f0b7d920be30281277b731240bc342008eee91f89d3c749f30a7f"
+    },
+    {
+      "id": "8456404960509331854",
+      "name": "Pink Rosa",
+      "lang": "pt-BR",
+      "version": "1.3.2",
+      "baseUrl": "https://scanpinkrosa.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/pinkrosa/res/mipmap-xhdpi/ic_launcher.png",
+      "rateLimits": [
+        {
+          "host": "scanpinkrosa.blogspot.com",
+          "permits": 3,
+          "periodMs": 1000
+        }
+      ],
+      "supportsLatest": false,
+      "apiVersion": 2,
+      "file": "sources/pt.pinkrosa.js",
+      "sha256": "c2ca0f43acc4dec8a22056918502373a0598a49d252d03c3ce6b1b529a1f83bb"
+    },
+    {
+      "id": "2243251765512433603",
+      "name": "Solo Scanlator",
+      "lang": "pt-BR",
+      "version": "1.3.0",
+      "baseUrl": "https://solooscan.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/pt/soloscanlator/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/pt.soloscanlator.js",
+      "sha256": "9753211c7c6d2277579f82b5c2ea6176a11f0467316e3f99fd5ea1608bb75706"
+    },
+    {
+      "id": "834994810873638550",
+      "name": "SingManga",
+      "lang": "th",
+      "version": "1.1.2",
+      "baseUrl": "https://www.sing-manga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/th/singmanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/th.singmanga.js",
+      "sha256": "3b36a47a586223b019d90d15056939f40d33320993ba9bfa70de403dc0b5ef29"
+    },
+    {
+      "id": "8011699941614610362",
+      "name": "Anikiga",
+      "lang": "tr",
+      "version": "1.6.0",
+      "baseUrl": "https://anikiga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/anikiga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.anikiga.js",
+      "sha256": "6b94edd3f30cabaf02a80d85c167de1e528a7b1af56d8d6edf40b6a8ca9f2108"
+    },
+    {
+      "id": "4357416108470845594",
+      "name": "DiamondFansub",
+      "lang": "tr",
+      "version": "1.6.2",
+      "baseUrl": "https://diamondfansub.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/diamondfansub/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.diamondfansub.js",
+      "sha256": "3fcb5688d9e5b41b7da3f90947ee4594b0f71e9ec708bfb29f62a3b1063e9a38"
+    },
+    {
+      "id": "3266930735690843593",
+      "name": "gafeland",
+      "lang": "tr",
+      "version": "2.0.0",
+      "baseUrl": "https://gafeland.com",
+      "supportsLatest": true,
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/gafeland/res/mipmap-xhdpi/ic_launcher.png",
+      "apiVersion": 2,
+      "file": "sources/tr.gafeland.js",
+      "sha256": "2e2f2b957b6bebdea2c9df5a9722eaa64cec47dd9bc6037bbc1e635d48387fff"
+    },
+    {
+      "id": "1475942648540931708",
+      "name": "Koreli Scans",
+      "lang": "tr",
+      "version": "1.1.20",
+      "baseUrl": "https://www.nabicix.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/koreliscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.koreliscans.js",
+      "sha256": "cfe48011dc9b897b8908b7cb4baf27c6ff81fe2dcdcdddf3506e369afdb81cae"
+    },
+    {
+      "id": "2783611133798677654",
+      "name": "Nirvana Manga",
+      "lang": "tr",
+      "version": "1.1.0",
+      "baseUrl": "https://nirvanamanga.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/nirvanamanga/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.nirvanamanga.js",
+      "sha256": "51169c61b48605f16b12fa60a40609a9f983d599db7eb32d99405e26bc17ec3d"
+    },
+    {
+      "id": "1993924607457500259",
+      "name": "Serein Scan",
+      "lang": "tr",
+      "version": "1.1.0",
+      "baseUrl": "https://sereinscan.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/sereinscan/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.sereinscan.js",
+      "sha256": "0a7120f817e3ade7e507a1ffb12635ddc7157f97bc53c8814076dbee7863f8c1"
+    },
+    {
+      "id": "3852979672050614736",
+      "name": "Shadow Çeviri",
+      "lang": "tr",
+      "version": "1.3.1",
+      "baseUrl": "https://shadowceviri.blogspot.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/shadowceviri/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 2,
+      "file": "sources/tr.shadowceviri.js",
+      "sha256": "9432ece84041521c8962c66c061c235015eabaeffda8d2a8e97abb049bcdc245"
+    },
+    {
+      "id": "876756264275379458",
+      "name": "Shijie Scans",
+      "lang": "tr",
+      "version": "1.1.1",
+      "baseUrl": "https://shijiescans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/shijiescans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.shijiescans.js",
+      "sha256": "6d954e132b5ca72c16d3f145982c7c2bea5f826cbae61dc4ebd4461982cb8c95"
+    },
+    {
+      "id": "1479830960881750685",
+      "name": "Tortuga Ceviri",
+      "lang": "tr",
+      "version": "1.6.2",
+      "baseUrl": "https://tortugaceviri.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/tortugaceviri/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.tortugaceviri.js",
+      "sha256": "3cef34364cb761c4e34394bcacb55ea275dfd75e97427a8b80b938423f598659"
+    },
+    {
+      "id": "1213201447439140959",
+      "name": "Türkçe Manga Oku",
+      "lang": "tr",
+      "version": "1.6.1",
+      "baseUrl": "https://trmangaoku.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/turkcemangaoku/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.turkcemangaoku.js",
+      "sha256": "94a7742e26f0c4e6f8f928f403414cd39126dbba83b7aa0b7a17010f4dc3efbe"
+    },
+    {
+      "id": "8902732421830627437",
+      "name": "Webtoon Hatti",
+      "lang": "tr",
+      "version": "1.6.7",
+      "baseUrl": "https://webtoonhatti.club",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/webtoonhatti/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.webtoonhatti.js",
+      "sha256": "1f1c96b6d20e6a968019dcc63489d7a2cc96f8ff4ef2b06b9456af00985471b4"
+    },
+    {
+      "id": "1669762383546832433",
+      "name": "Zenith Scans",
+      "lang": "tr",
+      "version": "1.1.0",
+      "baseUrl": "https://zenithscans.com",
+      "icon": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/tr/zenithscans/res/mipmap-xhdpi/ic_launcher.png",
+      "supportsLatest": true,
+      "apiVersion": 3,
+      "file": "sources/tr.zenithscans.js",
+      "sha256": "e16f8abf308fcb6b1b38644d4391a84a42df2063b93924c1127caf2016471f20"
+    }
+  ]
+}

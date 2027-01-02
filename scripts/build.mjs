@@ -15,10 +15,11 @@ import vm from "node:vm"
  * The host API the app provides (`JSRuntime.apiVersion`). Each source is listed with the
  * oldest version it runs on, so older apps keep the sources that don't need what's new.
  */
-const API_VERSION = 5
+const API_VERSION = 6
 
 /** What each host API version added that a source can use, newest first. */
 const apiAdditions = [
+  [6, (source, code) => code.includes("Honya.openWebView")],
   [5, (source, code) => code.includes("Honya.runInWebView") || /responseType\s*:\s*["']base64["']/.test(code)],
   [4, (source, code) => code.includes("#honya-tiles=")],
   [3, (source) => ["fetchFilterData", "getMangaUrl"].some((name) => typeof source[name] === "function")],

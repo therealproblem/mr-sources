@@ -17,27 +17,39 @@ const commaList = (text: string) => text.split(",").map((t) => t.trim()).filter(
 const isSavedSearch = (url: string) => !/^\d/.test(url)
 const pageUrl = (url: string) => isSavedSearch(url) ? `${baseUrl}/${url}` : `${baseUrl}/g/${url}`
 
-/** A page of the site, or an error saying what the site wants done in the web view first. */
+/** A page of the site, opening a visible web view if the site asks for a browser check, age confirmation, or daily clearance. */
 async function fetchPage(sourceName: string, url: string): Promise<{ document: HTMLNode; url: string }> {
-  let response = await Honya.request(url)
-  // Searches that follow each other too closely get a 429 that says how long to wait.
-  const wait = Number(response.headers["retry-after"])
-  if (response.status === 429 && wait > 0 && wait <= 10) {
-    await Honya.sleep(wait * 1000)
-    response = await Honya.request(url)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let response = await Honya.request(url)
+    // Searches that follow each other too closely get a 429 that says how long to wait.
+    const wait = Number(response.headers["retry-after"])
+    if (response.status === 429 && wait > 0 && wait <= 10) {
+      await Honya.sleep(wait * 1000)
+      response = await Honya.request(url)
+    }
+    const document = Honya.parseHTML(response.body, response.url)
+    const needsBrowserCheck = document.selectFirst("#anubis_challenge, form[action=/age]") != null
+    const needsClearance = document.selectFirst("form[action=/clearance]") != null
+    if (needsBrowserCheck || needsClearance) {
+      if (attempt === 0) {
+        await Honya.openWebView(response.url || url, {
+          message: needsClearance
+            ? "The site checks readers once a day. Start reading this title below, then tap Done."
+            : "Wait for the browser check and choose Enter site below, then tap Done.",
+        })
+        continue
+      }
+      throw new Error(needsClearance
+        ? "The site checks readers once a day. Open this title in the web view, start reading it there, then try again."
+        : `Open ${sourceName} in the web view, wait for its browser check and choose Enter site, then try again.`)
+    }
+    // A search the site can't read.
+    const alert = response.status === 400 ? document.selectFirst("[data-alert-message]")?.text() : undefined
+    if (alert) throw new Error(alert)
+    if (response.status < 200 || response.status > 299) throw new Error(`HTTP error ${response.status}`)
+    return { document, url: response.url }
   }
-  const document = Honya.parseHTML(response.body, response.url)
-  if (document.selectFirst("#anubis_challenge, form[action=/age]")) {
-    throw new Error(`Open ${sourceName} in the web view, wait for its browser check and choose Enter site, then try again.`)
-  }
-  if (document.selectFirst("form[action=/clearance]")) {
-    throw new Error("The site checks readers once a day. Open this title in the web view, start reading it there, then try again.")
-  }
-  // A search the site can't read.
-  const alert = response.status === 400 ? document.selectFirst("[data-alert-message]")?.text() : undefined
-  if (alert) throw new Error(alert)
-  if (response.status < 200 || response.status > 299) throw new Error(`HTTP error ${response.status}`)
-  return { document, url: response.url }
+  throw new Error(`Open ${sourceName} in the web view, wait for its browser check and choose Enter site, then try again.`)
 }
 
 /** One search term: `-female:"glasses"`. */

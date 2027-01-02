@@ -4,4 +4,4 @@
 
 import { koakuma } from "../../../themes/koakuma"
 
-export default koakuma({ id: "3316011145205393483", name: "Koakuma", lang: "all", version: "1.0.8" }, "popular:")
+export default koakuma({ id: "3316011145205393483", name: "Koakuma", lang: "all", version: "1.0.9" }, "popular:")

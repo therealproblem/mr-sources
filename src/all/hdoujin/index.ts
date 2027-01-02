@@ -8,4 +8,4 @@ const languages: [string, string][] = [
   ["4628927315861565171", "ja"], ["8377507648400729012", "ko"], ["2603728112834757616", "zh"],
 ]
 
-export default languages.map(([id, lang]) => koakuma({ id, name: "HDoujin", lang, version: "1.1.0" }, "views"))
+export default languages.map(([id, lang]) => koakuma({ id, name: "HDoujin", lang, version: "1.1.1" }, "views"))

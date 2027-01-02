@@ -13,6 +13,10 @@ actor CloudflareCoordinator {
         try await Task { @MainActor in try await Self.silentSolve(url) }.value
     }
 
+    func openForVerification(_ url: URL, for sourceName: String?, message: String?) async throws {
+        throw CloudflareError.needsApp(host: url.host() ?? url.absoluteString)
+    }
+
     @MainActor private static func silentSolve(_ url: URL) async throws {
         guard let host = url.host() else { return }
         await CookieSync.copyToWebKit(for: url)
